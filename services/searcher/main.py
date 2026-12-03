@@ -66,7 +66,8 @@ def handle(_topic: str, msg: dict) -> None:
             res = results[rank]
             url = urldefrag(res.get("url", ""))[0]
             host = urlparse(url).netloc
-            if not url.startswith("http") or url in seen or any(d in host for d in SKIP_DOMAINS):
+            # No host: some engines return broken links like "http:///go/v1/...".
+            if not url.startswith("http") or not host or url in seen or any(d in host for d in SKIP_DOMAINS):
                 continue
             seen.add(url)
             picked.append({"url": url, "title": res.get("title", "")})
