@@ -6,12 +6,17 @@
 #   Spark UI    http://localhost:4040
 #   .\scripts\ui.ps1          local Docker Desktop cluster
 #   .\scripts\ui.ps1 -Cloud   the GKE cluster ("App" is then the admin api, without quotas).
-#                            While it hibernates the dashboards are scaled to 0: open the site first to wake it.
+#                            The view-only tools are off on GKE (one node, max 32 pods): this starts them
+#                            and stops them again on Ctrl+C. Prometheus and Spark run only while the system
+#                            is awake: open the site first to wake it.
 param([switch]$Cloud)
 $ctx = "docker-desktop"
+$viewers = "grafana", "kafka-ui", "kube-state-metrics", "api"
 if ($Cloud) {
     $ctx = "gke_web-qa-stream-nl_europe-west4_wqa"
     $env:PATH = "$env:LOCALAPPDATA\Google\Cloud SDK\google-cloud-sdk\bin;$env:PATH"   # GKE auth plugin
+    foreach ($d in $viewers) { kubectl --context $ctx -n wqa scale deploy $d --replicas=1 | Out-Null }
+    foreach ($d in $viewers) { kubectl --context $ctx -n wqa rollout status deploy $d --timeout=180s | Out-Null }
 }
 $forwards = @(
     @("svc/api", "8000:8000"),
@@ -25,4 +30,7 @@ $jobs = foreach ($f in $forwards) {
 }
 Write-Host "App http://localhost:8000 | Grafana http://localhost:3000 | Kafka UI http://localhost:8081 | Prometheus http://localhost:9090 | Spark UI http://localhost:4040"
 Write-Host "Press Ctrl+C to stop."
-try { $jobs | Wait-Process } finally { $jobs | Stop-Process -ErrorAction SilentlyContinue }
+try { $jobs | Wait-Process } finally {
+    $jobs | Stop-Process -ErrorAction SilentlyContinue
+    if ($Cloud) { foreach ($d in $viewers) { kubectl --context $ctx -n wqa scale deploy $d --replicas=0 | Out-Null } }
+}

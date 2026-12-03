@@ -1,0 +1,20 @@
+# Spot nodes with 30 GB boot disks. Autopilot's default nodes boot from 100 GB SSDs, and a free-trial
+# project has only 250 GB of regional SSD quota: the third node failed with "GCE quota exceeded".
+# (Autopilot allows only pd-balanced boot disks, so the size is what we can change.)
+# One 4 vCPU / 16 GB machine holds everything (~2.6 vCPU, ~6 GB requested): without a machine type
+# Autopilot picked 2 vCPU machines, one per pod, and hit the trial's 12 vCPU limit.
+# Every workload selects this class (kustomization.yaml, kafka.yaml, gcp-deploy.ps1 for the operators).
+apiVersion: cloud.google.com/v1
+kind: ComputeClass
+metadata:
+  name: wqa-spot
+spec:
+  priorities:
+    - machineType: e2-standard-4
+      spot: true
+      storage:
+        bootDiskType: pd-balanced
+        bootDiskSize: 30
+  nodePoolAutoCreation:
+    enabled: true
+  whenUnsatisfiable: DoNotScaleUp

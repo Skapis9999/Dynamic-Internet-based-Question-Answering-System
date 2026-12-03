@@ -67,7 +67,7 @@ spec:
           env:
             - { name: REDIS_URL, value: "redis://redis:6379/0" }
             - { name: SLEEP_AFTER_S, value: "1200" }
-            - { name: SLEEP_DEPLOYMENTS, value: "prometheus,grafana,kafka-ui,kube-state-metrics,searxng,api" }
+            - { name: SLEEP_DEPLOYMENTS, value: "prometheus,searxng" }   # view-only tools are off anyway (kustomization.yaml)
             - { name: SLEEP_SCALEDOBJECTS, value: "searcher,answerer" }
             - { name: SLEEP_SPARKAPPS, value: "wqa-fetcher" }
           resources:

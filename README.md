@@ -5,7 +5,7 @@ citations. A streaming, Kubernetes-native rebuild of my diploma thesis
 ([Skapis9999/DiplomaThesis](https://github.com/Skapis9999/DiplomaThesis)), using Kafka, Spark and Qdrant.
 It runs on a local LLM (qwen3:8b on Ollama) at home, or on Claude in the cloud.
 
-- **Live demo (coming soon):** https://wqa-778111795428.europe-west4.run.app, open to visitors in the
+- **Live demo:** https://wqa-778111795428.europe-west4.run.app, open to visitors in the
   Netherlands and Greece (1 question a day, 3 with Google sign-in). See [Public deployment](#public-deployment-google-cloud).
 - **Project write-up:** https://skapis9999.github.io/projects/streaming-qa.html
 - **Latest evaluation:** 86% of final answers correct (LLM-graded) on the 49 thesis questions, median 21.1 s.
@@ -120,7 +120,7 @@ browser ──HTTPS──> Cloud Run: API + web page (wqa-778111795428.europe-we
                       │  private network (Direct VPC egress, subnet wqa-ew4)
                       v
            internal load balancers ──> GKE Autopilot: Kafka, Redis, Spark, Qdrant, searcher,
-                                       answerer, SearXNG, Prometheus/Grafana (all on Spot pods)
+                                       answerer, SearXNG, Prometheus/Grafana (one Spot node)
 answers: Claude Haiku (Anthropic API)   embeddings: Vertex AI text-multilingual-embedding-002
 ```
 
@@ -132,8 +132,13 @@ answers: Claude Haiku (Anthropic API)   embeddings: Vertex AI text-multilingual-
   Kafka, Qdrant, Redis and the operators keep running, so nothing is lost and waking is quick. Opening
   the page wakes the system while the visitor types; a question asked meanwhile waits in Kafka, and the
   page says the system is waking up.
+- **One node.** A free-trial project may use 12 vCPUs and 250 GB of SSD, so a custom compute class
+  (`k8s/overlays/gke/computeclass.yaml`) puts everything on one e2-standard-4 Spot machine with a 30 GB
+  boot disk. To fit Autopilot's 32 pods per node, pods reserve 256 MiB of local disk instead of 1 GiB,
+  Spark pods reserve half a vCPU, searcher/answerer scale to 2, and the view-only tools (Grafana,
+  Kafka UI, kube-state-metrics, the admin api) stay off until `.\scripts\ui.ps1 -Cloud` starts them.
 - The in-cluster `api` (no quotas) stays for the eval and tests, reachable only with cluster credentials:
-  `kubectl --context gke_web-qa-stream-nl_europe-west4_wqa -n wqa port-forward svc/api 8000:8000`.
+  `.\scripts\ui.ps1 -Cloud` starts it and forwards it to http://localhost:8000.
 - Pods call Vertex AI with Workload Identity (no key files). The Anthropic and Tavily keys are Kubernetes
   Secrets copied from the local cluster by the deploy script, never in the repo.
 
@@ -180,5 +185,5 @@ grades the single final answer, so the numbers are related but not directly comp
 - [x] **Phase 3**: Strimzi (Kafka operator), Spark Operator, KEDA autoscaling on consumer lag
 - [x] **Phase 4**: Prometheus/Grafana, Kafka UI
 - [x] Unified search API (Tavily), SearXNG as fallback
-- [ ] **Phase 5**: public demo on Google Cloud (Cloud Run + GKE Autopilot, Claude, NL/GR only, daily quotas): code and scripts ready, cluster not created yet
+- [x] **Phase 5**: public demo on Google Cloud (Cloud Run + GKE Autopilot, Claude, NL/GR only, daily quotas, hibernation)
 - [ ] Reranking of retrieved chunks; evaluation with Tavily

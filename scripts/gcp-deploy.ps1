@@ -34,12 +34,17 @@ if ($Operators) {
     # Operators on Spot capacity too (a third of the price; a restarted operator just catches up).
     # A patch file, because Windows PowerShell 5.1 strips the quotes from inline JSON arguments.
     $spot = Join-Path $env:TEMP "wqa-spot-patch.json"
-    '{"spec":{"template":{"spec":{"nodeSelector":{"cloud.google.com/gke-spot":"true"},"terminationGracePeriodSeconds":25}}}}' |
+    '{"spec":{"template":{"spec":{"nodeSelector":{"cloud.google.com/compute-class":"wqa-spot"},"terminationGracePeriodSeconds":25}}}}' |
         Set-Content -Encoding ascii $spot
+    # 256 MiB of local disk instead of Autopilot's default 1 GiB per pod (see k8s/overlays/gke/kustomization.yaml).
+    $disk = Join-Path $env:TEMP "wqa-disk-patch.json"
+    '[{"op":"add","path":"/spec/template/spec/containers/0/resources/requests/ephemeral-storage","value":"256Mi"}]' |
+        Set-Content -Encoding ascii $disk
     foreach ($ns in "wqa", "spark-operator", "keda") {
         foreach ($d in (kubectl --context $CTX -n $ns get deploy -o name)) {
             if ($ns -eq "wqa" -and $d -notmatch "strimzi") { continue }
             kubectl --context $CTX -n $ns patch $d --type merge --patch-file $spot | Out-Null
+            kubectl --context $CTX -n $ns patch $d --type json --patch-file $disk | Out-Null
         }
     }
 }

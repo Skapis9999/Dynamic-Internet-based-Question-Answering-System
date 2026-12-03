@@ -26,7 +26,10 @@ spec:
       perPodService:
         metadata:
           annotations: { networking.gke.io/load-balancer-type: "Internal" }
+  # Local disk: see kustomization.yaml. Maps merge with the base, so these only add ephemeral-storage.
   kafkaExporter:
+    resources:
+      requests: { ephemeral-storage: 256Mi }
     template:
       pod:
         metadata:
@@ -35,16 +38,19 @@ spec:
           nodeAffinity:
             requiredDuringSchedulingIgnoredDuringExecution:
               nodeSelectorTerms:
-                - matchExpressions: [{ key: cloud.google.com/gke-spot, operator: In, values: ["true"] }]
+                - matchExpressions: [{ key: cloud.google.com/compute-class, operator: In, values: ["wqa-spot"] }]
         terminationGracePeriodSeconds: 25
   entityOperator:
+    topicOperator:
+      resources:
+        requests: { ephemeral-storage: 256Mi }
     template:
       pod:
         affinity:
           nodeAffinity:
             requiredDuringSchedulingIgnoredDuringExecution:
               nodeSelectorTerms:
-                - matchExpressions: [{ key: cloud.google.com/gke-spot, operator: In, values: ["true"] }]
+                - matchExpressions: [{ key: cloud.google.com/compute-class, operator: In, values: ["wqa-spot"] }]
         terminationGracePeriodSeconds: 25
 ---
 apiVersion: kafka.strimzi.io/v1
@@ -52,11 +58,13 @@ kind: KafkaNodePool
 metadata:
   name: dual-role
 spec:
+  resources:
+    requests: { ephemeral-storage: 256Mi }
   template:
     pod:
       affinity:
         nodeAffinity:
           requiredDuringSchedulingIgnoredDuringExecution:
             nodeSelectorTerms:
-              - matchExpressions: [{ key: cloud.google.com/gke-spot, operator: In, values: ["true"] }]
+              - matchExpressions: [{ key: cloud.google.com/compute-class, operator: In, values: ["wqa-spot"] }]
       terminationGracePeriodSeconds: 25

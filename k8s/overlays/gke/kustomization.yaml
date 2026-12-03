@@ -16,6 +16,7 @@ resources:
   - ../../base
   - redis.yaml
   - sleeper.yaml
+  - computeclass.yaml
 images:
   - name: wqa-app
     newName: europe-west4-docker.pkg.dev/web-qa-stream-nl/wqa/app
@@ -34,7 +35,7 @@ patches:
       spec:
         template:
           spec:
-            nodeSelector: { cloud.google.com/gke-spot: "true" }
+            nodeSelector: { cloud.google.com/compute-class: wqa-spot }
             terminationGracePeriodSeconds: 25
   - target: { kind: StatefulSet }
     patch: |-
@@ -44,10 +45,38 @@ patches:
       spec:
         template:
           spec:
-            nodeSelector: { cloud.google.com/gke-spot: "true" }
+            nodeSelector: { cloud.google.com/compute-class: wqa-spot }
             terminationGracePeriodSeconds: 25
+  # Local disk: Autopilot reserves 1 GiB per pod unless the pod asks for something else, and a node with a
+  # 30 GB boot disk has about 7.8 GiB to hand out, so only 7 pods fitted per node. Our pods write nothing
+  # big locally (Kafka, Qdrant and Prometheus use volumes). Autopilot makes the limit equal to the request.
+  - target: { kind: Deployment }
+    patch: |-
+      - { op: add, path: /spec/template/spec/containers/0/resources/requests/ephemeral-storage, value: 256Mi }
+  - target: { kind: StatefulSet }
+    patch: |-
+      - { op: add, path: /spec/template/spec/containers/0/resources/requests/ephemeral-storage, value: 256Mi }
+  # Pods: Autopilot allows 32 per node, Google's own system pods take 11, and everything must fit on one
+  # node (the trial's 12 vCPU cap). So the view-only tools stay off until scripts/ui.ps1 -Cloud starts
+  # them (Prometheus keeps collecting meanwhile), and searcher/answerer scale to 2 instead of 3.
+  - target: { kind: Deployment, name: "grafana|kafka-ui|kube-state-metrics|api" }
+    patch: |-
+      - { op: replace, path: /spec/replicas, value: 0 }
+  - target: { kind: ScaledObject }
+    patch: |-
+      - { op: replace, path: /spec/maxReplicaCount, value: 2 }
   - target: { kind: SparkApplication, name: wqa-fetcher }
     patch: |-
       - { op: replace, path: /spec/image, value: europe-west4-docker.pkg.dev/web-qa-stream-nl/wqa/spark:live }
-      - { op: add, path: /spec/driver/nodeSelector, value: { cloud.google.com/gke-spot: "true" } }
-      - { op: add, path: /spec/executor/nodeSelector, value: { cloud.google.com/gke-spot: "true" } }
+      - { op: add, path: /spec/driver/nodeSelector, value: { cloud.google.com/compute-class: wqa-spot } }
+      - { op: add, path: /spec/executor/nodeSelector, value: { cloud.google.com/compute-class: wqa-spot } }
+      # Half a vCPU reserved per Spark pod instead of a whole one, and 512 MiB of local disk instead of 1 GiB,
+      # so the whole system fits on one 4 vCPU node (the nodes are billed per machine).
+      - { op: add, path: /spec/driver/coreRequest, value: 500m }
+      - { op: add, path: /spec/executor/coreRequest, value: 500m }
+      - op: add
+        path: /spec/driver/template
+        value: { spec: { containers: [{ name: spark-kubernetes-driver, resources: { requests: { ephemeral-storage: 512Mi } } }] } }
+      - op: add
+        path: /spec/executor/template
+        value: { spec: { containers: [{ name: spark-kubernetes-executor, resources: { requests: { ephemeral-storage: 512Mi } } }] } }
