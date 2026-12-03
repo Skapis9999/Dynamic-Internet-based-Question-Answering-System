@@ -16,9 +16,15 @@ from . import config
 # ---- chat -------------------------------------------------------------------------------------
 
 if config.LLM_PROVIDER == "anthropic":
-    import anthropic
+    _claude = None  # created on first use: the Spark image shares this module but only embeds
 
-    _claude = anthropic.Anthropic(timeout=60.0)  # key from ANTHROPIC_API_KEY (k8s Secret wqa-anthropic)
+    def _client():
+        global _claude
+        if _claude is None:
+            import anthropic
+            _claude = anthropic.Anthropic(timeout=60.0)  # key from ANTHROPIC_API_KEY (Secret wqa-anthropic)
+        return _claude
+
     # Haiku is fast and cheap; these tasks (search queries, short cited answers) need little thinking.
     _CLAUDE_ARGS = {"max_tokens": config.LLM_MAX_TOKENS, "output_config": {"effort": config.LLM_EFFORT}}
 
@@ -51,13 +57,13 @@ if config.LLM_PROVIDER == "anthropic":
 
     # temperature is accepted for interface compatibility only: Haiku 5.5 rejects non-default sampling.
     def chat(messages: list[dict], fmt: dict | None = None, temperature: float = 0.2) -> str:
-        r = _claude.messages.create(**_kwargs(messages, fmt))
+        r = _client().messages.create(**_kwargs(messages, fmt))
         if r.stop_reason == "refusal":
             return ""
         return "".join(b.text for b in r.content if b.type == "text")
 
     def chat_stream(messages: list[dict], temperature: float = 0.2) -> Iterator[str]:
-        with _claude.messages.stream(**_kwargs(messages)) as stream:
+        with _client().messages.stream(**_kwargs(messages)) as stream:
             yield from stream.text_stream
 
 elif config.LLM_PROVIDER == "vertex":
