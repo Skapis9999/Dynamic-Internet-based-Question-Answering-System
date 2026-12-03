@@ -48,3 +48,7 @@ T_QUESTIONS = "questions"        # key=qid  {qid, question}
 T_URLS = "urls"                  # key=url  {qid, question, url, title, rank, expected}
 T_CHUNKS_READY = "chunks-ready"  # key=qid  {qid, question, url, n_chunks, expected, error?}
 T_EVENTS = "events"              # key=qid  {qid, type, ...}  -> streamed to the UI
+T_WAKE = "wake"                  # {ts}  someone opened the page: wake the workers (cloud only, services/sleeper)
+
+# Hibernation (cloud only): the sleeper publishes asleep | waking | awake under this Redis key.
+STATE_KEY = "wqa:state"

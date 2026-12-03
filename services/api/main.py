@@ -13,13 +13,13 @@ from fastapi.responses import FileResponse, JSONResponse, Response, StreamingRes
 from prometheus_client import CONTENT_TYPE_LATEST, generate_latest
 from pydantic import BaseModel, Field
 
-from services.api import access, metrics
+from services.api import access, metrics, wake
 from services.common import bus, config
 
 log = bus.setup_logging("api")
 app = FastAPI(title="Dynamic Internet-based QA")
 producer = bus.make_producer()
-STREAM_TIMEOUT_S = 120
+STREAM_TIMEOUT_S = 330  # waking the workers adds ~2-3 min (services/sleeper)
 
 # qid -> recent events (so a browser that connects slightly late misses nothing)
 history: dict[str, deque] = defaultdict(lambda: deque(maxlen=600))
@@ -73,9 +73,22 @@ def _denied(e: access.Denied) -> JSONResponse:
 def quota(request: Request, authorization: str | None = Header(None)):
     """What the UI needs: may this client ask, how many questions are left, sign-in config."""
     try:
-        return _caller(request, authorization).public()
+        return {**_caller(request, authorization).public(), "system": wake.state(), "wake_eta_s": wake.WAKE_ETA_S}
     except access.Denied as e:
         return _denied(e)
+
+
+@app.post("/api/wake")
+def wake_up(request: Request, authorization: str | None = Header(None)):
+    """The page opened: start the workers if they are asleep. Costs no question."""
+    try:
+        caller = _caller(request, authorization)
+    except access.Denied as e:
+        return _denied(e)
+    if not caller.region_ok:
+        return _denied(access.Denied(403, "region", "Not available in your region."))
+    wake.nudge(producer)
+    return {"system": wake.state(), "wake_eta_s": wake.WAKE_ETA_S}
 
 
 @app.post("/api/ask")
@@ -88,6 +101,8 @@ def ask(body: Ask, request: Request, authorization: str | None = Header(None)):
     bus.send(producer, config.T_QUESTIONS, qid,
              {"qid": qid, "question": body.question.strip(), "asked_at": time.time()})
     bus.emit_event(producer, qid, "accepted", question=body.question.strip())
+    if (system := wake.state()) != "awake":  # the question waits in Kafka until the workers are up
+        bus.emit_event(producer, qid, "waking", system=system, eta_s=wake.WAKE_ETA_S)
     producer.flush(5)  # bounded: with Kafka down the request must not hang (messages stay queued)
     return {"qid": qid, "remaining": caller.remaining}
 

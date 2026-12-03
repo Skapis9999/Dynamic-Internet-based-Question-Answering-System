@@ -27,6 +27,10 @@ Rules:
 - If the sources do not contain the answer, say so plainly instead of guessing."""
 
 DELTA_EVERY_S = 0.25
+# The deadline normally counts from the question. When the workers were asleep (services/sleeper),
+# the first page can arrive minutes later: then it counts from that page, minus the usual head start.
+WARM_FIRST_PAGE_S = 15  # first page result, normally within this time after the question
+NO_PAGE_WAIT_S = 180    # no page at all after this long (fetcher down, or still waking): answer anyway
 
 
 @dataclass
@@ -37,6 +41,14 @@ class Q:
     done: set[str] = field(default_factory=set)  # pages reported (a retried Spark task may report twice)
     urls: list[str] = field(default_factory=list)  # pages that produced text
     fast_sent: bool = False
+    seen_at: float = field(default_factory=time.time)
+    first_page_at: float | None = None
+
+    def timed_out(self, now: float) -> bool:
+        if self.first_page_at is None:
+            return now - max(self.asked_at, self.seen_at) > NO_PAGE_WAIT_S
+        start = max(self.asked_at, self.first_page_at - WARM_FIRST_PAGE_S)
+        return now - start > config.ANSWER_DEADLINE_S
 
 
 state: dict[str, Q] = {}
@@ -115,6 +127,8 @@ def handle(_topic: str, msg: dict) -> None:
                                        asked_at=msg.get("asked_at") or time.time()))
     if msg.get("type") == "started" or msg["url"] in q.done:
         return
+    if q.first_page_at is None:
+        q.first_page_at = time.time()
     q.done.add(msg["url"])
     if msg.get("n_chunks"):
         q.urls.append(msg["url"])
@@ -123,7 +137,7 @@ def handle(_topic: str, msg: dict) -> None:
 def tick() -> None:
     now = time.time()
     for qid, q in list(state.items()):
-        if len(q.done) >= q.expected or now - q.asked_at > config.ANSWER_DEADLINE_S:
+        if len(q.done) >= q.expected or q.timed_out(now):
             del state[qid]
             finished.add(qid)
             try:

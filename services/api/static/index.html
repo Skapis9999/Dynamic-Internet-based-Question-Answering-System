@@ -30,6 +30,7 @@
            margin:-8px 0 16px; color:var(--muted); font-size:.9rem; min-height:44px; }
   .quota a { color:var(--accent); cursor:pointer; }
   .notice { border-color:#f59e0b; }
+  .system { margin:-4px 0 16px; padding:10px 14px; border:1px solid #f59e0b; border-radius:10px; font-size:.9rem; }
   footer { margin-top:40px; color:var(--muted); font-size:.8rem; }
   footer a { color:var(--muted); }
 </style>
@@ -39,6 +40,7 @@
   <h1>Dynamic Internet-based Question Answering</h1>
   <p class="sub">Kafka → web search → Spark fetch/embed → Qdrant → LLM · answers from live web pages</p>
   <div class="quota" id="quota" hidden><span id="quota-text"></span><span id="signin"></span></div>
+  <div class="system" id="system" hidden></div>
   <form id="f">
     <input id="q" placeholder="When did the first extension of the Athens Tram take place?" autocomplete="off" autofocus>
     <button id="b">Ask</button>
@@ -100,7 +102,30 @@ function showSignIn(clientId) {
   s.onload = () => { gisLoaded = true; render(); };
   document.head.appendChild(s);
 }
-refreshQuota();
+// ---- hibernation: with no visitors the workers sleep (to save cost); opening the page wakes them ----
+let wakeTimer = null;
+function showSystem(system, eta) {
+  const box = $("#system");
+  if (system === "awake") {
+    if (!box.hidden) { box.textContent = "Ready."; setTimeout(() => { box.hidden = true; }, 3000); }
+    clearInterval(wakeTimer); wakeTimer = null;
+    return;
+  }
+  box.hidden = false;
+  box.textContent = `The system was asleep to save resources and is waking up (about ${Math.round(eta / 60 * 2) / 2} minutes). ` +
+    "You can already ask: your question waits in the queue and is answered as soon as it's up.";
+  if (!wakeTimer) wakeTimer = setInterval(async () => {
+    const q = await (await fetch("/api/quota", { headers: authHeaders() })).json();
+    showSystem(q.system, q.wake_eta_s);
+  }, 10000);
+}
+async function wakeUp() {
+  const r = await fetch("/api/wake", { method: "POST", headers: authHeaders() });
+  if (!r.ok) return;  // e.g. outside the supported regions: the quota bar already says so
+  const w = await r.json();
+  showSystem(w.system, w.wake_eta_s);
+}
+refreshQuota().then(wakeUp);
 
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
@@ -147,6 +172,7 @@ $("#f").onsubmit = async e => {
     const ev = JSON.parse(m.data);
     switch (ev.type) {
       case "accepted": log(ts() + "question on Kafka · qid " + qid); break;
+      case "waking": log(ts() + `system is waking up (about ${Math.round(ev.eta_s / 60 * 2) / 2} min): the question waits in Kafka`); break;
       case "queries": log(ts() + "search queries: " + ev.queries.map(esc).join(" | ")); break;
       case "urls": log(ts() + `${ev.urls.length} pages to fetch`); break;
       case "page": log(ts() + (ev.error ? `<span class="err">✗</span> ` : `<span class="ok">✓</span> ${ev.n_chunks} chunks${ev.cached ? " (cached)" : ""} · `)
