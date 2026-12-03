@@ -1,0 +1,3195 @@
+[
+  {
+    "id": 1,
+    "q": "Welche ist die Hauptstadt von Deutschland?",
+    "ref": "Berlin",
+    "type": "factual",
+    "qid": "f17209a84254",
+    "pages_ok": 7,
+    "pages_failed": 1,
+    "pages_cached": 0,
+    "fast": {
+      "qid": "f17209a84254",
+      "type": "fast",
+      "ts": 1793923098.3866596,
+      "answer": "Die Hauptstadt von Deutschland ist Berlin [1].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://www.bmi.bund.de/DE/themen/verfassung/staatliche-symbole/hauptstadt/hauptstadt-artikel.html",
+          "title": "Unsere Hauptstadt"
+        },
+        {
+          "n": 2,
+          "url": "https://www.berlin.de/",
+          "title": "Berlin - Offizielles Stadtportal der Hauptstadt Deutschlands"
+        }
+      ],
+      "pages_used": 3,
+      "pages_expected": 8,
+      "llm_seconds": 1.5,
+      "first_token_seconds": 7.6,
+      "total_seconds": 8.1,
+      "client_seconds": 8.1
+    },
+    "final": {
+      "qid": "f17209a84254",
+      "type": "final",
+      "ts": 1793923103.383198,
+      "answer": "Die Hauptstadt von Deutschland ist Berlin [1][3][4].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://de.wikipedia.org/wiki/Bundeshauptstadt",
+          "title": "Bundeshauptstadt – Wikipedia"
+        },
+        {
+          "n": 2,
+          "url": "https://www.sofatutor.com/geographie/videos/berlin-die-hauptstadt-deutschlands",
+          "title": "Berlin – die Hauptstadt Deutschlands | sofatutor.com"
+        },
+        {
+          "n": 3,
+          "url": "https://german.net/reading/berlin-die-hauptstadt-deutschlands/",
+          "title": "Berlin: Die Hauptstadt Deutschlands B2"
+        },
+        {
+          "n": 4,
+          "url": "https://de.wikipedia.org/wiki/Berlin",
+          "title": "Berlin – Wikipedia"
+        },
+        {
+          "n": 5,
+          "url": "https://europe.hkbu.edu.hk/polshyp/sorgan/btag/berlin.htm",
+          "title": "Hauptstadt Berlin"
+        }
+      ],
+      "pages_used": 8,
+      "pages_expected": 8,
+      "llm_seconds": 1.5,
+      "first_token_seconds": 12.7,
+      "total_seconds": 13.1,
+      "client_seconds": 13.1
+    },
+    "verdict": "correct",
+    "reason": "Die Systemantwort antwortet korrekt auf die Frage, indem sie die Hauptstadt Deutschlands als Berlin nennt, was mit der Referenzantwort übereinstimmt. Es gibt keine widersprüchlichen Informationen oder Fehler in der Antwort."
+  },
+  {
+    "id": 2,
+    "q": "Welche Geschwindigkeit hat das Licht?",
+    "ref": "About 299,792 km/s (299,792,458 m/s) in a vacuum",
+    "type": "factual",
+    "qid": "08d83a5b9dda",
+    "pages_ok": 7,
+    "pages_failed": 1,
+    "pages_cached": 0,
+    "fast": {
+      "qid": "08d83a5b9dda",
+      "type": "fast",
+      "ts": 1793923123.646644,
+      "answer": "Die Geschwindigkeit des Lichts im Vakuum beträgt etwa 299.792 km/s [1]. Diese Geschwindigkeit ist eine der fundamentalen Konstanten der Physik und wird oft als c (von \"con velocità\" italienisch für \"mit Geschwindigkeit\") bezeichnet.",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://www.spiegel.de/sptv/nachtclub/a-423037.html",
+          "title": "Welche Farbe hat der Krieg?: Dokumentation über das Kriegsende in Deutschland"
+        },
+        {
+          "n": 2,
+          "url": "https://www.wiewaswie.nl/",
+          "title": "Voorpagina | WieWasWie"
+        }
+      ],
+      "pages_used": 3,
+      "pages_expected": 8,
+      "llm_seconds": 2.2,
+      "first_token_seconds": 8.7,
+      "total_seconds": 10.4,
+      "client_seconds": 10.4
+    },
+    "final": {
+      "qid": "08d83a5b9dda",
+      "type": "final",
+      "ts": 1793923126.76175,
+      "answer": "Die Lichtgeschwindigkeit im Vakuum beträgt 299.792.458 m/s [1].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://de.wikipedia.org/wiki/Lichtgeschwindigkeit",
+          "title": "Lichtgeschwindigkeit – Wikipedia"
+        }
+      ],
+      "pages_used": 8,
+      "pages_expected": 8,
+      "llm_seconds": 1.2,
+      "first_token_seconds": 12.8,
+      "total_seconds": 13.6,
+      "client_seconds": 13.6
+    },
+    "verdict": "correct",
+    "reason": "Die Systemantwort gibt die Lichtgeschwindigkeit im Vakuum korrekt an (299.792.458 m/s), was mit der Referenzantwort übereinstimmt. Die Formulierung ist präzise und enthält die exakte Zahl, wie sie in der Referenz genannt wird. Die Angabe in Meter pro Sekunde ist ebenfalls korrekt und üblich."
+  },
+  {
+    "id": 3,
+    "q": "Wann fand die Mondlandung statt?",
+    "ref": "20 July 1969 (Apollo 11)",
+    "type": "factual",
+    "qid": "72c6fb93499a",
+    "pages_ok": 6,
+    "pages_failed": 2,
+    "pages_cached": 0,
+    "fast": {
+      "qid": "72c6fb93499a",
+      "type": "fast",
+      "ts": 1793923145.3912382,
+      "answer": "Die Mondlandung fand am 20. Juli 1969 statt [1].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://de.wikipedia.org/wiki/Apollo_11",
+          "title": "Apollo 11 – Wikipedia"
+        }
+      ],
+      "pages_used": 4,
+      "pages_expected": 8,
+      "llm_seconds": 1.4,
+      "first_token_seconds": 7.1,
+      "total_seconds": 7.8,
+      "client_seconds": 7.8
+    },
+    "final": {
+      "qid": "72c6fb93499a",
+      "type": "final",
+      "ts": 1793923152.1989133,
+      "answer": "Die erste bemannte Mondlandung fand am 21. Juli 1969 statt [1][3]. Die Mondlandefähre von Apollo 11 landete auf der Mondoberfläche um 3.56 Uhr Mitteleuropäischer Sommerzeit (MESZ) [3]. Die letzte bemannte Mondlandung der Amerikaner fand am 11. Dezember 1972 statt [3]. Eine weitere Mondlandung durch Japan fand am 19. Januar 2024 statt [1].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://de.wikipedia.org/wiki/Mondlandung",
+          "title": "Mondlandung – Wikipedia"
+        },
+        {
+          "n": 2,
+          "url": "https://de.wikipedia.org/wiki/Apollo_11",
+          "title": "Apollo 11 – Wikipedia"
+        },
+        {
+          "n": 3,
+          "url": "https://www.ndr.de/geschichte/chronologie/Mondlandung-Neil-Armstrong-erster-Mensch-auf-dem-Mond,mondlandung116.html",
+          "title": "Neil Armstrongs Mondlandung 1969: \"Ein Sprung für die Menschheit\" - bald auch für Touristen?"
+        }
+      ],
+      "pages_used": 8,
+      "pages_expected": 8,
+      "llm_seconds": 4.1,
+      "first_token_seconds": 11.7,
+      "total_seconds": 14.6,
+      "client_seconds": 14.6
+    },
+    "verdict": "incorrect",
+    "reason": "Die Systemantwort ist falsch. Die Mondlandung durch Apollo 11 fand am 20. Juli 1969 statt, nicht am 21. Juli 1969. Die Referenzantwort ist autoritär und up-to-date, und die Systemantwort widerspricht dieser."
+  },
+  {
+    "id": 4,
+    "q": "Who is Cristiano Ronaldo?",
+    "ref": "A Portuguese professional footballer (forward), one of the greatest of all time",
+    "type": "factual",
+    "qid": "d1c3b40119d4",
+    "pages_ok": 5,
+    "pages_failed": 3,
+    "pages_cached": 0,
+    "fast": {
+      "qid": "d1c3b40119d4",
+      "type": "fast",
+      "ts": 1793923177.8525972,
+      "answer": "Cristiano Ronaldo dos Santos Aveiro (born 5 February 1985) is a Portuguese footballer who plays as a forward. He is the captain for both the Saudi Pro League club Al-Nassr and the Portugal national team [1]. Born in Funchal, Madeira, Portugal, he is considered one of the greatest athletes in soccer history, having won the Ballon d’Or five times and becoming the first player to score 900 career goals [2]. He has played for several clubs including Manchester United, Real Madrid, Juventus, and is currently with Al-Nassr. Ronaldo is also known for his significant wealth, being ranked among the highest-paid athletes and listed as a billionaire for the first time in 2026 [1].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://kids.kiddle.co/Cristiano_Ronaldo",
+          "title": "Cristiano Ronaldo facts for kids"
+        },
+        {
+          "n": 2,
+          "url": "http://www.biography.com/athletes/cristiano-ronaldo",
+          "title": "Soccer Star Cristiano Ronaldo Will Make History with His 6th World Cup Appearance"
+        }
+      ],
+      "pages_used": 3,
+      "pages_expected": 8,
+      "llm_seconds": 6.7,
+      "first_token_seconds": 10.0,
+      "total_seconds": 15.4,
+      "client_seconds": 15.4
+    },
+    "final": {
+      "qid": "d1c3b40119d4",
+      "type": "final",
+      "ts": 1793923182.6993375,
+      "answer": "Cristiano Ronaldo is a Portuguese professional footballer who plays as a forward for Al-Nassr in the Saudi Pro League and captains the Portugal national team. Born on 5 February 1985 in Funchal, Madeira, Portugal, he is widely regarded as one of the greatest footballers of all time [2]. He has won numerous individual accolades, including five Ballons d'Or, a record three UEFA Men's Player of the Year Awards, and four European Golden Shoes [2]. Ronaldo is also known for his significant social media presence, being the most-followed individual on Instagram with over 598 million followers [1].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://www.thefamouspeople.com/profiles/cristiano-ronaldo-4103.php",
+          "title": "Who is Cristiano Ronaldo? Everything You Need to Know"
+        },
+        {
+          "n": 2,
+          "url": "https://en.wikipedia.org/wiki/Cristiano_Ronaldo",
+          "title": "Cristiano Ronaldo - Wikipedia"
+        },
+        {
+          "n": 3,
+          "url": "https://kids.kiddle.co/Cristiano_Ronaldo",
+          "title": "Cristiano Ronaldo facts for kids"
+        },
+        {
+          "n": 4,
+          "url": "https://www.biography.com/athletes/a71709091/cristiano-ronaldo-biography",
+          "title": "Soccer Star Cristiano Ronaldo Will Make History with His 6th World Cup Appearance"
+        },
+        {
+          "n": 5,
+          "url": "http://www.biography.com/athletes/cristiano-ronaldo",
+          "title": "Soccer Star Cristiano Ronaldo Will Make History with His 6th World Cup Appearance"
+        }
+      ],
+      "pages_used": 8,
+      "pages_expected": 8,
+      "llm_seconds": 4.8,
+      "first_token_seconds": 16.8,
+      "total_seconds": 20.3,
+      "client_seconds": 20.3
+    },
+    "verdict": "correct",
+    "reason": "The system answer correctly identifies Cristiano Ronaldo as a Portuguese professional footballer and provides accurate details about his current club (Al-Nassr), national team role, birthdate, and reputation as one of the greatest footballers of all time. It also includes relevant additional information about his accolades and social media presence, which is consistent with the reference answer and does not contradict it."
+  },
+  {
+    "id": 5,
+    "q": "Which is the capital of Greece?",
+    "ref": "Athens",
+    "type": "factual",
+    "qid": "e93a223660c8",
+    "pages_ok": 8,
+    "pages_failed": 0,
+    "pages_cached": 2,
+    "fast": {
+      "qid": "e93a223660c8",
+      "type": "fast",
+      "ts": 1793923201.4966924,
+      "answer": "The capital of Greece is Athens [1].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://www.wikidata.org/wiki/Q1741",
+          "title": "Vienna"
+        },
+        {
+          "n": 2,
+          "url": "https://capital.com/nl-nl",
+          "title": "Online handelen met ons gerenommeerde platform | Capital.com"
+        }
+      ],
+      "pages_used": 2,
+      "pages_expected": 8,
+      "llm_seconds": 2.1,
+      "first_token_seconds": 7.9,
+      "total_seconds": 8.3,
+      "client_seconds": 8.3
+    },
+    "final": {
+      "qid": "e93a223660c8",
+      "type": "final",
+      "ts": 1793923207.4011667,
+      "answer": "The capital of Greece is Athens [1][2][3].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://www.worldatlas.com/articles/what-is-the-capital-of-greece.html",
+          "title": "What Is the Capital of Greece?"
+        },
+        {
+          "n": 2,
+          "url": "https://en.wikipedia.org/wiki/Athens",
+          "title": "Athens - Wikipedia"
+        },
+        {
+          "n": 3,
+          "url": "https://en.wikipedia.org/wiki/Greece",
+          "title": "Greece - Wikipedia"
+        },
+        {
+          "n": 4,
+          "url": "https://www.mappr.co/capital-cities/greece/",
+          "title": "What is the Capital of Greece? | Mappr"
+        }
+      ],
+      "pages_used": 8,
+      "pages_expected": 8,
+      "llm_seconds": 1.7,
+      "first_token_seconds": 13.9,
+      "total_seconds": 14.2,
+      "client_seconds": 14.2
+    },
+    "verdict": "correct",
+    "reason": "The system answer correctly identifies Athens as the capital of Greece, which matches the reference answer. The inclusion of citation markers [1][2][3] indicates the system is referencing supporting sources, which is acceptable and does not affect the correctness of the answer."
+  },
+  {
+    "id": 6,
+    "q": "Who is the President of the USA?",
+    "ref": "Donald Trump (47th president, since January 2025)",
+    "type": "time-sensitive",
+    "qid": "33e25ecca9ba",
+    "pages_ok": 6,
+    "pages_failed": 2,
+    "pages_cached": 0,
+    "fast": {
+      "qid": "33e25ecca9ba",
+      "type": "fast",
+      "ts": 1793923229.7335546,
+      "answer": "The sources provided do not contain information about the President of the USA.",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://nl.wikipedia.org/wiki/President",
+          "title": "President - Wikipedia"
+        },
+        {
+          "n": 2,
+          "url": "https://currentt.nl/",
+          "title": "Currentt EMS - Slim, lokaal energiemanagement"
+        }
+      ],
+      "pages_used": 3,
+      "pages_expected": 8,
+      "llm_seconds": 2.7,
+      "first_token_seconds": 11.8,
+      "total_seconds": 12.4,
+      "client_seconds": 12.5
+    },
+    "final": {
+      "qid": "33e25ecca9ba",
+      "type": "final",
+      "ts": 1793923236.061928,
+      "answer": "The President of the USA is Donald Trump, who is the 47th president of the United States [2]. He served as the 45th president from 2017 to 2021 and assumed office again on January 20, 2025 [2].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://en.wikipedia.org/wiki/President_of_the_United_States",
+          "title": "President of the United States - Wikipedia"
+        },
+        {
+          "n": 2,
+          "url": "https://en.wikipedia.org/wiki/List_of_presidents_of_the_United_States",
+          "title": "List of presidents of the United States - Wikipedia"
+        },
+        {
+          "n": 3,
+          "url": "https://nl.wikipedia.org/wiki/President",
+          "title": "President - Wikipedia"
+        },
+        {
+          "n": 4,
+          "url": "https://en.wikipedia.org/wiki/Donald_Trump",
+          "title": "Donald Trump - Wikipedia"
+        }
+      ],
+      "pages_used": 8,
+      "pages_expected": 8,
+      "llm_seconds": 2.6,
+      "first_token_seconds": 17.2,
+      "total_seconds": 18.8,
+      "client_seconds": 18.8
+    },
+    "verdict": "incorrect",
+    "reason": "The system answer incorrectly states that Donald Trump served as the 45th president from 2017 to 2021 and then again as the 47th president. According to the reference answer, Donald Trump is the 47th president, having assumed office on January 20, 2025. The system answer contradicts the reference by implying he previously served as the 45th president, which is inconsistent with the reference's claim that he is the 47th president."
+  },
+  {
+    "id": 7,
+    "q": "How can I reset my password?",
+    "ref": null,
+    "type": "open",
+    "qid": "cced9ebfa3a9",
+    "pages_ok": 6,
+    "pages_failed": 2,
+    "pages_cached": 0,
+    "fast": {
+      "qid": "cced9ebfa3a9",
+      "type": "fast",
+      "ts": 1793923259.3585324,
+      "answer": "To reset your password, the process depends on whether you are using a Microsoft account or an Apple device:\n\nFor a Microsoft account, you can reset your password by selecting \"I forgot my password\" on the sign-in screen and following the directions to verify your account and create a new one [1]. If you have access to an administrator account on a Windows PC, you can reset the password through Computer Management by expanding Local Users and Groups > Users, right-clicking the user, and selecting \"Set Password...\" [1].\n\nFor an Apple device, if you forget your passcode, you can reset it by putting your iPhone in recovery mode and restoring it using a computer [2]. If you cannot use recovery mode, you may need to visit an Apple Store or an Apple Authorized Service Provider for assistance [2].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://support.microsoft.com/en-us/windows/security/change-or-reset-your-local-account-password-in-windows",
+          "title": "Change or reset your local account password in Windows"
+        },
+        {
+          "n": 2,
+          "url": "https://support.apple.com/en-us/118430",
+          "title": "Use a computer to reset your iPhone and your passcode - Apple Support"
+        }
+      ],
+      "pages_used": 3,
+      "pages_expected": 8,
+      "llm_seconds": 5.2,
+      "first_token_seconds": 7.7,
+      "total_seconds": 12.0,
+      "client_seconds": 12.0
+    },
+    "final": {
+      "qid": "cced9ebfa3a9",
+      "type": "final",
+      "ts": 1793923267.0416136,
+      "answer": "To reset your password, follow these steps based on the platform you are using:\n\n1. **For Microsoft Accounts**: Visit the Microsoft account sign-in page and select \"Forgot password?\" [4]. Verify your identity by providing a verification code sent to your registered email or phone number. Follow the on-screen instructions to reset your password [2].\n\n2. **For Local Accounts on Windows**: If you forgot your password and need to reset it from the sign-in screen, select the password entry button, then choose \"Reset password.\" Answer the security questions you set up during account creation [2]. If you have access to an administrator account, you can reset the password through Computer Management by expanding Local Users and Groups > Users, right-clicking the user account, and selecting \"Set Password...\" [2].\n\n3. **For Login.gov**: Go to https://secure.login.gov and select the \"Forgot your password?\" link. Enter your email address, check your email for a reset message, and click \"Reset your password\" to set a new one [3].\n\n4. **General Method**: If you have a password manager, use it to retrieve your password or restore access using an emergency kit [1]. If you have set up security questions, answer them to recover your password [1].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://www.geeksforgeeks.org/techtips/how-to-recover-your-forgotten-passwords/",
+          "title": "How to Recover Your Forgotten Passwords - GeeksforGeeks"
+        },
+        {
+          "n": 2,
+          "url": "https://support.microsoft.com/en-us/windows/security/change-or-reset-your-local-account-password-in-windows",
+          "title": "Change or reset your local account password in Windows"
+        },
+        {
+          "n": 3,
+          "url": "https://www.login.gov/help/trouble-signing-in/forgot-your-password/",
+          "title": "Why isn’t my email or password working? | Login.gov"
+        },
+        {
+          "n": 4,
+          "url": "https://support.microsoft.com/en-us/accounts-billing/manage/reset-a-forgotten-microsoft-account-password",
+          "title": "Reset a forgotten Microsoft account password"
+        }
+      ],
+      "pages_used": 8,
+      "pages_expected": 8,
+      "llm_seconds": 7.7,
+      "first_token_seconds": 13.2,
+      "total_seconds": 19.7,
+      "client_seconds": 19.7
+    },
+    "verdict": "correct",
+    "reason": "The system answer provides a reasonable, relevant, and detailed explanation of how to reset a password across different platforms (Microsoft, Windows, Login.gov) and includes a general method. Since there is no reference answer provided, the answer is considered correct as it addresses the question appropriately and offers practical steps for password recovery."
+  },
+  {
+    "id": 8,
+    "q": "Provide me with a brief history of World War II.",
+    "ref": null,
+    "type": "open",
+    "qid": "d1a339e491a9",
+    "pages_ok": 6,
+    "pages_failed": 2,
+    "pages_cached": 0,
+    "fast": {
+      "qid": "d1a339e491a9",
+      "type": "fast",
+      "ts": 1793923298.4342668,
+      "answer": "World War II was a global conflict that lasted from 1939 to 1945, involving most of the world's major powers, including the Axis Powers (Germany, Italy, and Japan) and the Allies (the United Kingdom, the Soviet Union, the United States, and others) [1]. The war began with Germany's invasion of Poland in 1939, leading to Britain and France declaring war on Germany. Major events included the Battle of Britain, the Blitzkrieg in Europe, the Holocaust, the Battle of Stalingrad, the D-Day invasion in 1944, and the atomic bombings of Hiroshima and Nagasaki in 1945, which led to Japan's surrender and the end of the war.",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://www.history.com/articles/world-war-ii-history",
+          "title": "The HISTORY Channel Nederland | HISTORY TV Nederland"
+        },
+        {
+          "n": 2,
+          "url": "https://hackaday.com/",
+          "title": "Hackaday"
+        }
+      ],
+      "pages_used": 3,
+      "pages_expected": 8,
+      "llm_seconds": 6.4,
+      "first_token_seconds": 16.3,
+      "total_seconds": 21.0,
+      "client_seconds": 21.1
+    },
+    "final": {
+      "qid": "d1a339e491a9",
+      "type": "final",
+      "ts": 1793923307.1438978,
+      "answer": "World War II was a global conflict that lasted from 1 September 1939 to 2 September 1945, involving two major coalitions: the Allies and the Axis powers [1]. The war began when Nazi Germany, under Adolf Hitler, invaded Poland, prompting the United Kingdom and France to declare war on Germany [1]. Key events preceding the war included Japan's invasion of Manchuria in 1931, the Spanish Civil War, the outbreak of the Second Sino-Japanese War in 1937, and Germany's annexations of Austria and the Sudetenland [1]. The war expanded as Germany conquered Norway, Denmark, Belgium, Luxembourg, and the Netherlands, while the Soviet Union annexed the Baltic states and parts of Finland and Romania [1]. In June 1941, Germany invaded the Soviet Union, opening the Eastern Front [1]. The war also saw significant battles in the Mediterranean, Middle East, and Africa, as well as the Holocaust, which resulted in the deaths of millions of Jews and other groups [1]. After the Allied victory, Germany, Austria, Japan, and Korea were occupied, and their leaders were tried for war crimes [1]. The war caused an estimated 60–75 million deaths, making it the deadliest conflict in history [1].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://en.wikipedia.org/wiki/World_War_II",
+          "title": "World War II - Wikipedia"
+        },
+        {
+          "n": 2,
+          "url": "https://en.wikipedia.org/wiki/List_of_timelines_of_World_War_II",
+          "title": "List of timelines of World War II - Wikipedia"
+        },
+        {
+          "n": 3,
+          "url": "https://cds.library.brown.edu/projects/WWII_Women/NewTimeline.html",
+          "title": "A Timeline of WWII (1939-1945)"
+        }
+      ],
+      "pages_used": 8,
+      "pages_expected": 8,
+      "llm_seconds": 8.4,
+      "first_token_seconds": 22.5,
+      "total_seconds": 29.7,
+      "client_seconds": 29.1
+    },
+    "verdict": "correct",
+    "reason": "The system answer provides a reasonable, concise, and accurate overview of World War II. It correctly identifies the start and end dates, the major coalitions (Allies vs. Axis), key events (e.g., invasion of Poland, Holocaust, major battles), and the aftermath (e.g., war crimes trials, death toll). While it does not cite specific sources, it is a well-structured and factually accurate summary of the history of World War II, which is an open question with no provided reference answer."
+  },
+  {
+    "id": 9,
+    "q": "Explain the concept of artificial intelligence.",
+    "ref": null,
+    "type": "open",
+    "qid": "e7d007f88c79",
+    "pages_ok": 7,
+    "pages_failed": 1,
+    "pages_cached": 0,
+    "fast": {
+      "qid": "e7d007f88c79",
+      "type": "fast",
+      "ts": 1793923334.6946218,
+      "answer": "Artificial Intelligence (AI) is a technology that enables machines and computers to perform tasks that typically require human intelligence, such as learning from data, recognizing patterns, and making decisions to solve complex problems [1]. It simulates human intelligence through learning and reasoning, processes large amounts of data to identify patterns and insights, and continuously improves performance using experience and feedback [1]. AI systems can mimic human thinking and behavior, aiding machines in performing systematic tasks involving rational human-like thinking, reasoning, learning, understanding language, and recognizing visual and auditory stimuli [2]. The core concepts of AI include Machine Learning (ML), Generative AI, and Natural Language Processing (NLP) [1].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://www.geeksforgeeks.org/artificial-intelligence/what-is-artificial-intelligence-ai/",
+          "title": "What is Artificial Intelligence (AI) - GeeksforGeeks"
+        },
+        {
+          "n": 2,
+          "url": "https://www.geeksforgeeks.org/blogs/how-does-artificial-intelligence-work/",
+          "title": "How does Artificial Intelligence Work - GeeksforGeeks"
+        }
+      ],
+      "pages_used": 3,
+      "pages_expected": 8,
+      "llm_seconds": 6.2,
+      "first_token_seconds": 11.1,
+      "total_seconds": 16.2,
+      "client_seconds": 16.2
+    },
+    "final": {
+      "qid": "e7d007f88c79",
+      "type": "final",
+      "ts": 1793923338.911483,
+      "answer": "Artificial Intelligence (AI) is a field of computer science focused on creating smart machines that can perform tasks typically requiring human intelligence, such as learning, reasoning, problem-solving, perception, and decision-making [1]. AI systems learn from vast amounts of data, identifying patterns to make predictions or decisions without being explicitly programmed for every scenario [1]. It enables machines to mimic human thinking and behavior, allowing them to perform systematic tasks involving rational human-like thinking, reasoning, learning, understanding language, and recognizing visual and auditory stimuli [4]. AI is widely used in applications such as navigation apps, personalized recommendations, spam filters, virtual assistants, autonomous vehicles, and content generation [1][2].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://cloud.google.com/learn/what-is-artificial-intelligence",
+          "title": "What is Artificial Intelligence (AI)? | Google Cloud"
+        },
+        {
+          "n": 2,
+          "url": "https://en.wikipedia.org/wiki/Artificial_intelligence",
+          "title": "Artificial intelligence - Wikipedia"
+        },
+        {
+          "n": 3,
+          "url": "https://www.geeksforgeeks.org/artificial-intelligence/what-is-artificial-intelligence-ai/",
+          "title": "What is Artificial Intelligence (AI) - GeeksforGeeks"
+        },
+        {
+          "n": 4,
+          "url": "https://www.geeksforgeeks.org/blogs/how-does-artificial-intelligence-work/",
+          "title": "How does Artificial Intelligence Work - GeeksforGeeks"
+        }
+      ],
+      "pages_used": 8,
+      "pages_expected": 8,
+      "llm_seconds": 4.2,
+      "first_token_seconds": 17.2,
+      "total_seconds": 20.4,
+      "client_seconds": 20.4
+    },
+    "verdict": "correct",
+    "reason": "The system answer provides a clear and accurate explanation of artificial intelligence, covering its definition, key capabilities (learning, reasoning, problem-solving, etc.), and common applications. It is consistent with standard definitions of AI and includes relevant examples. Since there is no reference answer provided, the answer is considered correct as it is a reasonable, relevant, and accurate explanation of the concept."
+  },
+  {
+    "id": 10,
+    "q": "What's the current exchange rate between USD and Euro?",
+    "ref": null,
+    "type": "time-sensitive",
+    "qid": "839d026e92ea",
+    "pages_ok": 5,
+    "pages_failed": 3,
+    "pages_cached": 0,
+    "fast": {
+      "qid": "839d026e92ea",
+      "type": "fast",
+      "ts": 1793923359.455506,
+      "answer": "The current exchange rate between USD and Euro is 0.8911 EUR [2].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://wise.com/us/currency-converter/usd-to-eur-rate",
+          "title": "USD to EUR - Convert US dollars to Euros | USD to EUR Currency Converter - Wise"
+        },
+        {
+          "n": 2,
+          "url": "https://www.tradingview.com/symbols/USDEUR/",
+          "title": "USD EUR Chart - Dollar Euro Rate — TradingView"
+        }
+      ],
+      "pages_used": 4,
+      "pages_expected": 8,
+      "llm_seconds": 1.7,
+      "first_token_seconds": 9.8,
+      "total_seconds": 10.2,
+      "client_seconds": 10.3
+    },
+    "final": {
+      "qid": "839d026e92ea",
+      "type": "final",
+      "ts": 1793923361.7303658,
+      "answer": "The current exchange rate between USD and Euro is 1 USD = 0.891191 EUR [1].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://www.xe.com/en-us/currencyconverter/convert/?Amount=1&From=USD&To=EUR",
+          "title": "1 USD to EUR - Convert US Dollars to Euros"
+        },
+        {
+          "n": 2,
+          "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html",
+          "title": "Euro exchange rates charts"
+        },
+        {
+          "n": 3,
+          "url": "https://wise.com/us/currency-converter/usd-to-eur-rate",
+          "title": "USD to EUR - Convert US dollars to Euros | USD to EUR Currency Converter - Wise"
+        },
+        {
+          "n": 4,
+          "url": "https://www.tradingview.com/symbols/USDEUR/",
+          "title": "USD EUR Chart - Dollar Euro Rate — TradingView"
+        }
+      ],
+      "pages_used": 8,
+      "pages_expected": 8,
+      "llm_seconds": 2.3,
+      "first_token_seconds": 11.9,
+      "total_seconds": 12.5,
+      "client_seconds": 12.5
+    },
+    "verdict": "incorrect",
+    "reason": "The system answer provides a specific exchange rate (1 USD = 0.891191 EUR) but does not include a source citation or reference. Since the reference answer is marked as 'none: open question,' the system answer is incomplete and lacks necessary context or verification. For questions without a reference, the answer should still be reasonable and relevant, but the inclusion of a citation is expected for credibility."
+  },
+  {
+    "id": 11,
+    "q": "Calculate 15 multiplied by 32.",
+    "ref": "480",
+    "type": "factual",
+    "qid": "542711cecfd2",
+    "pages_ok": 6,
+    "pages_failed": 2,
+    "pages_cached": 0,
+    "fast": {
+      "qid": "542711cecfd2",
+      "type": "fast",
+      "ts": 1793923382.99394,
+      "answer": "To calculate 15 multiplied by 32, you can use the standard multiplication method or a calculator. The result is 480 [1].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://www.omnicalculator.com/math/multiplication",
+          "title": "Multiplication Calculator"
+        },
+        {
+          "n": 2,
+          "url": "https://nl.wikipedia.org/wiki/15_(getal)",
+          "title": "15 (getal) - Wikipedia"
+        }
+      ],
+      "pages_used": 3,
+      "pages_expected": 8,
+      "llm_seconds": 2.1,
+      "first_token_seconds": 9.9,
+      "total_seconds": 10.7,
+      "client_seconds": 10.7
+    },
+    "final": {
+      "qid": "542711cecfd2",
+      "type": "final",
+      "ts": 1793923385.845466,
+      "answer": "15 multiplied by 32 equals 480 [1].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://valeur.com/Calculator/Times/What-is-15-Times-32.html",
+          "title": "What is 15 times 32?"
+        },
+        {
+          "n": 2,
+          "url": "https://www.rapidtables.com/calc/math/multiplication-calculator.html",
+          "title": "Multiplication Calculator"
+        },
+        {
+          "n": 3,
+          "url": "https://www.omnicalculator.com/math/multiplication",
+          "title": "Multiplication Calculator"
+        },
+        {
+          "n": 4,
+          "url": "https://www.calculatorsoup.com/calculators/time/time-calculator.php",
+          "title": "Time Calculator | Add, Subtract, Multiply, Divide Time"
+        }
+      ],
+      "pages_used": 8,
+      "pages_expected": 8,
+      "llm_seconds": 1.6,
+      "first_token_seconds": 13.2,
+      "total_seconds": 13.5,
+      "client_seconds": 13.6
+    },
+    "verdict": "correct",
+    "reason": "The system answer correctly states that 15 multiplied by 32 equals 480, which matches the reference answer."
+  },
+  {
+    "id": 12,
+    "q": "What is the meaning of the word 'serendipity'?",
+    "ref": "Finding something good or valuable by chance, without looking for it",
+    "type": "factual",
+    "qid": "154efe3b1e18",
+    "pages_ok": 4,
+    "pages_failed": 4,
+    "pages_cached": 0,
+    "fast": {
+      "qid": "154efe3b1e18",
+      "type": "fast",
+      "ts": 1793923406.998418,
+      "answer": "The word \"serendipity\" refers to the occurrence of events by chance in a happy or beneficial way, such as finding good things without actively looking for them [1][2]. It originates from a Persian fairy tale and was coined in the mid-1700s by a British nobleman [1][2].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://www.vocabulary.com/dictionary/serendipity",
+          "title": "Serendipity - Definition, Meaning & Synonyms"
+        },
+        {
+          "n": 2,
+          "url": "https://www.dictionary.com/browse/serendipity",
+          "title": "serendipity"
+        }
+      ],
+      "pages_used": 5,
+      "pages_expected": 8,
+      "llm_seconds": 2.5,
+      "first_token_seconds": 10.3,
+      "total_seconds": 12.0,
+      "client_seconds": 12.0
+    },
+    "final": {
+      "qid": "154efe3b1e18",
+      "type": "final",
+      "ts": 1793923410.2087069,
+      "answer": "The word \"serendipity\" refers to the occurrence of events by chance in a happy or beneficial way, often denoting unexpected good fortune or lucky discoveries that happen accidentally [1]. It is inspired by the Persian fairy tale \"The Three Princes of Serendip,\" where the protagonists consistently made fortunate discoveries through chance [1]. Serendipity involves pleasant surprises or happy accidents that enrich our lives, typically bringing joy or solving problems in unexpected ways [1].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://www.bachelorprint.com/definitions/serendipity/",
+          "title": "Serendipity ~ Definition, Meaning & Use In A Sentence"
+        },
+        {
+          "n": 2,
+          "url": "https://www.vocabulary.com/dictionary/serendipity",
+          "title": "Serendipity - Definition, Meaning & Synonyms"
+        },
+        {
+          "n": 3,
+          "url": "https://www.dictionary.com/browse/serendipity",
+          "title": "serendipity"
+        },
+        {
+          "n": 4,
+          "url": "https://www.noisli.com/blog/what-does-serendipity-mean/",
+          "title": "What does serendipity mean – its importance for creativity and innovation - Noisli"
+        }
+      ],
+      "pages_used": 8,
+      "pages_expected": 8,
+      "llm_seconds": 3.2,
+      "first_token_seconds": 12.9,
+      "total_seconds": 15.2,
+      "client_seconds": 15.2
+    },
+    "verdict": "correct",
+    "reason": "The system answer correctly defines 'serendipity' as finding something good or valuable by chance, which aligns with the reference answer. It also provides additional context about its origin in the Persian fairy tale 'The Three Princes of Serendip,' which is a common and accurate historical reference. The explanation of serendipity as involving pleasant surprises or lucky discoveries is consistent with the reference and adds relevant detail without contradicting it."
+  },
+  {
+    "id": 13,
+    "q": "Translate \"Hello, how are you?\" into French.",
+    "ref": "Bonjour, comment allez-vous ? (or: Salut, comment ça va ?)",
+    "type": "factual",
+    "qid": "4e68ef4d579d",
+    "pages_ok": 8,
+    "pages_failed": 0,
+    "pages_cached": 0,
+    "fast": {
+      "qid": "4e68ef4d579d",
+      "type": "fast",
+      "ts": 1793923429.2932093,
+      "answer": "The sources provided do not contain information about translating phrases into French. Therefore, I cannot provide the translation based on the given sources.",
+      "sources": [
+        {
+          "n": 1,
+          "url": "http://learningenglish.voanews.com/a/7498484.html",
+          "title": "How to Pronounce: Combining 'How old are you?' and 'I'm ------ years old.'"
+        },
+        {
+          "n": 2,
+          "url": "http://lwn.net/Articles/669978/",
+          "title": "Re: translation software ... doesn't suffice"
+        }
+      ],
+      "pages_used": 2,
+      "pages_expected": 8,
+      "llm_seconds": 1.8,
+      "first_token_seconds": 7.3,
+      "total_seconds": 8.5,
+      "client_seconds": 8.5
+    },
+    "final": {
+      "qid": "4e68ef4d579d",
+      "type": "final",
+      "ts": 1793923434.6578417,
+      "answer": "\"Hello, how are you?\" translates to \"Bonjour, comment allez-vous?\" in French [1].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://mymemory.translated.net/en/English/French/hello-how-are-you",
+          "title": "Results for hello how are you translation from English to French"
+        },
+        {
+          "n": 2,
+          "url": "https://learn-german.wonderhowto.com/how-to/say-hello-are-you-german-363620/",
+          "title": "How to Say \"hello, how are you?\" in German"
+        },
+        {
+          "n": 3,
+          "url": "https://en.wikipedia.org/wiki/French_language",
+          "title": "French language - Wikipedia"
+        }
+      ],
+      "pages_used": 8,
+      "pages_expected": 8,
+      "llm_seconds": 1.8,
+      "first_token_seconds": 13.3,
+      "total_seconds": 13.9,
+      "client_seconds": 13.9
+    },
+    "verdict": "correct",
+    "reason": "The system answer correctly translates 'Hello, how are you?' into French as 'Bonjour, comment allez-vous?', which matches the reference answer. The system also provides a citation [1], which is consistent with the format expected."
+  },
+  {
+    "id": 14,
+    "q": "Tell me a fun fact about the planet Mars.",
+    "ref": null,
+    "type": "open",
+    "qid": "bb26ad55d3f7",
+    "pages_ok": 2,
+    "pages_failed": 6,
+    "pages_cached": 0,
+    "fast": {
+      "qid": "bb26ad55d3f7",
+      "type": "fast",
+      "ts": 1793923458.5454202,
+      "answer": "One fun fact about Mars is that the name of the month of March also derives from Mars [2]. Additionally, sunsets on Mars are blue due to the way light scatters in the thin atmosphere [2].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://www.marssociety.org/about-mars/",
+          "title": "About Mars - The Mars Society"
+        },
+        {
+          "n": 2,
+          "url": "https://thefactfile.org/mars-facts/",
+          "title": "85 Interesting Facts About Mars"
+        }
+      ],
+      "pages_used": 7,
+      "pages_expected": 8,
+      "llm_seconds": 1.8,
+      "first_token_seconds": 13.2,
+      "total_seconds": 14.3,
+      "client_seconds": 14.3
+    },
+    "final": {
+      "qid": "bb26ad55d3f7",
+      "type": "final",
+      "ts": 1793923459.6376958,
+      "answer": "One fun fact about Mars is that the name of the month of March also derives from Mars [2]. Additionally, sunsets on Mars are blue due to the way light scatters in the thin atmosphere [2].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://www.marssociety.org/about-mars/",
+          "title": "About Mars - The Mars Society"
+        },
+        {
+          "n": 2,
+          "url": "https://thefactfile.org/mars-facts/",
+          "title": "85 Interesting Facts About Mars"
+        }
+      ],
+      "pages_used": 8,
+      "pages_expected": 8,
+      "llm_seconds": 1.1,
+      "first_token_seconds": 14.4,
+      "total_seconds": 15.3,
+      "client_seconds": 15.4
+    },
+    "verdict": "partial",
+    "reason": "The system answer contains one correct fact (blue sunsets on Mars due to light scattering) but the other fact—that the name of the month of March derives from Mars—is historically inaccurate. The month of March is named after Mars, the Roman god of war, but this is a historical etymology and not a 'fun fact' about the planet Mars itself. The answer is partially correct but includes an incorrect or misleading statement."
+  },
+  {
+    "id": 15,
+    "q": "Explain the concept of blockchain technology.",
+    "ref": null,
+    "type": "open",
+    "qid": "e4977ffed31e",
+    "pages_ok": 7,
+    "pages_failed": 1,
+    "pages_cached": 0,
+    "fast": {
+      "qid": "e4977ffed31e",
+      "type": "fast",
+      "ts": 1793923481.0086606,
+      "answer": "The provided sources do not contain information about blockchain technology.",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://hackernoon.com/api-explained-in-simple-terms-2018335x",
+          "title": "API Explained In Simple Terms | HackerNoon"
+        },
+        {
+          "n": 2,
+          "url": "https://www.explain.nl/",
+          "title": "eX:plain | Ieder z'n vak"
+        }
+      ],
+      "pages_used": 3,
+      "pages_expected": 8,
+      "llm_seconds": 1.2,
+      "first_token_seconds": 10.5,
+      "total_seconds": 10.9,
+      "client_seconds": 11.0
+    },
+    "final": {
+      "qid": "e4977ffed31e",
+      "type": "final",
+      "ts": 1793923488.6023736,
+      "answer": "Blockchain technology is a decentralized, distributed ledger system that records transactions across a network of computers in a secure and transparent manner [1]. It consists of a series of blocks, each containing a list of transactions, a timestamp, and a cryptographic hash that links it to the previous block, forming a chain [1]. This structure ensures data integrity and immutability, as altering any block would require changing all subsequent blocks and consensus from the network [1]. \n\nBlockchain operates on a peer-to-peer network, eliminating the need for a central authority [3]. Transactions are validated through consensus mechanisms, such as Proof of Work or Proof of Stake, ensuring the authenticity and security of data [4]. The use of cryptography, including hash functions and digital signatures, further secures the data and prevents unauthorized modifications [4]. \n\nAs a result, blockchain provides a tamper-proof record of transactions, making it ideal for applications such as cryptocurrencies, supply chain management, and secure data exchange [2].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://en.wikipedia.org/wiki/Blockchain",
+          "title": "Blockchain - Wikipedia"
+        },
+        {
+          "n": 2,
+          "url": "https://www.ibm.com/think/topics/blockchain",
+          "title": "What Is Blockchain? | IBM"
+        },
+        {
+          "n": 3,
+          "url": "https://builtin.com/blockchain",
+          "title": "Blockchain: What It Is, How It Works, Why It Matters | Built In"
+        },
+        {
+          "n": 4,
+          "url": "https://www.geeksforgeeks.org/ethical-hacking/blockchain-technology-introduction/",
+          "title": "Introduction to Blockchain Technology - GeeksforGeeks"
+        }
+      ],
+      "pages_used": 8,
+      "pages_expected": 8,
+      "llm_seconds": 5.3,
+      "first_token_seconds": 14.0,
+      "total_seconds": 18.5,
+      "client_seconds": 18.5
+    },
+    "verdict": "correct",
+    "reason": "The system answer provides a clear, accurate, and comprehensive explanation of blockchain technology. It correctly describes blockchain as a decentralized, distributed ledger system, explains the structure of blocks, the role of cryptographic hashing, the importance of consensus mechanisms, and the use of cryptography. It also mentions relevant applications like cryptocurrencies and supply chain management. The answer is consistent with standard definitions of blockchain technology and includes appropriate details without unnecessary complexity. Since there is no reference answer provided, the answer is considered correct as it is a reasonable and relevant explanation of the topic."
+  },
+  {
+    "id": 16,
+    "q": "How do I file my taxes online?",
+    "ref": null,
+    "type": "open",
+    "qid": "107cd5be5c46",
+    "pages_ok": 5,
+    "pages_failed": 3,
+    "pages_cached": 0,
+    "fast": {
+      "qid": "107cd5be5c46",
+      "type": "fast",
+      "ts": 1793923513.9275827,
+      "answer": "To file your taxes online, you can use IRS Free File partners, which offer free tax preparation for eligible taxpayers [2]. If you have a simple Form 1040 return, you can file for free yourself with TurboTax Free Edition or use TurboTax Expert Assist Basic for a fee [1]. You can also file your return electronically through TurboTax Online or Mobile, which allows for faster refunds via direct deposit [1]. Make sure to gather all necessary documents and follow the step-by-step guide provided by the IRS to ensure a smooth process [2].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://turbotax.intuit.com/",
+          "title": "TurboTax® Official Site: File Taxes Online, Tax Filing Made Easy"
+        },
+        {
+          "n": 2,
+          "url": "https://www.irs.gov/how-to-file-your-taxes-step-by-step",
+          "title": "How to file your taxes: Step by step | Internal Revenue Service"
+        }
+      ],
+      "pages_used": 4,
+      "pages_expected": 8,
+      "llm_seconds": 3.2,
+      "first_token_seconds": 11.6,
+      "total_seconds": 14.2,
+      "client_seconds": 14.3
+    },
+    "final": {
+      "qid": "107cd5be5c46",
+      "type": "final",
+      "ts": 1793923518.8743138,
+      "answer": "To file your taxes online, you can use IRS Free File, which allows you to file for free if your Adjusted Gross Income (AGI) is $89,000 or below [4]. This service provides guided tax software or fillable forms and is available in all 50 states and DC [4]. \n\nIf you have a simple Form 1040 return, you can also use TurboTax Free Edition to file for free yourself [1]. \n\nFor more detailed steps, you can follow the IRS guidelines on how to file your taxes step by step [5]. If you need an extension to file, you can request it using Form 4868, which gives you until October 15 to file your return, but you must still pay any taxes due by April 15 [3].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://turbotax.intuit.com/",
+          "title": "TurboTax® Official Site: File Taxes Online, Tax Filing Made Easy"
+        },
+        {
+          "n": 2,
+          "url": "https://www.irs.gov/filing/individuals/how-to-file",
+          "title": "File your tax return | Internal Revenue Service"
+        },
+        {
+          "n": 3,
+          "url": "https://www.irs.gov/e-file-do-your-taxes-for-free",
+          "title": "E-file: Do your taxes for free | Internal Revenue Service"
+        },
+        {
+          "n": 4,
+          "url": "https://www.irs.gov/file-your-taxes-for-free",
+          "title": "File your taxes for free | Internal Revenue Service"
+        },
+        {
+          "n": 5,
+          "url": "https://www.irs.gov/how-to-file-your-taxes-step-by-step",
+          "title": "How to file your taxes: Step by step | Internal Revenue Service"
+        }
+      ],
+      "pages_used": 8,
+      "pages_expected": 8,
+      "llm_seconds": 4.9,
+      "first_token_seconds": 15.2,
+      "total_seconds": 19.2,
+      "client_seconds": 19.2
+    },
+    "verdict": "correct",
+    "reason": "The system answer provides a reasonable, relevant, and accurate guide on how to file taxes online. It mentions IRS Free File and TurboTax Free Edition, both of which are valid options for filing taxes online. It also includes relevant details about eligibility, availability, and additional resources like IRS guidelines and Form 4868 for extensions. Since there is no reference answer provided, the system answer is considered correct as it offers a helpful and accurate response to the question."
+  },
+  {
+    "id": 17,
+    "q": "Can you provide recommendations for a good science fiction book to read?",
+    "ref": null,
+    "type": "open",
+    "qid": "9d5473f67b43",
+    "pages_ok": 5,
+    "pages_failed": 3,
+    "pages_cached": 0,
+    "fast": {
+      "qid": "9d5473f67b43",
+      "type": "fast",
+      "ts": 1793923546.2135394,
+      "answer": "Certainly! For a good science fiction book, you might consider \"Dune by Frank Herbert,\" which is highly recommended and frequently cited in sci-fi lists [1]. Another excellent choice is \"The Dispossessed by Ursula Le Guin,\" noted for its deep exploration of politics and philosophy [1]. If you're interested in a more contemporary recommendation, \"The Shadow of the Torturer\" by Gene Wolfe is also a strong contender [1].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://fivebooks.com/category/fiction/science-fiction/",
+          "title": "The Best of Science Fiction | Five Books recommends"
+        },
+        {
+          "n": 2,
+          "url": "https://blogs.ntu.edu.sg/reading/2023/06/30/graphic-novel-recommendations/",
+          "title": "Graphic Novel Recommendations"
+        }
+      ],
+      "pages_used": 4,
+      "pages_expected": 8,
+      "llm_seconds": 3.9,
+      "first_token_seconds": 14.2,
+      "total_seconds": 16.6,
+      "client_seconds": 16.6
+    },
+    "final": {
+      "qid": "9d5473f67b43",
+      "type": "final",
+      "ts": 1793923562.305022,
+      "answer": "Based on the sources, here are some recommendations for good science fiction books:\n\n1. **\"Dune\" by Frank Herbert** - Frequently recommended and considered a classic in the science fiction genre [1].\n2. **\"World War Z: An Oral History of the Zombie War\" by Max Brooks** - Also highly recommended and frequently mentioned in lists of best sci-fi books [1].\n3. **\"Left Hand of Darkness\" by Ursula K. Le Guin** - A gender-bending classic of interplanetary diplomacy [1].\n4. **\"The Dispossessed\" by Ursula K. Le Guin** - Recommended by Ada Palmer for its layered world-building and complex narrative [1].\n5. **\"The Shadow of the Torturer\" by Gene Wolfe** - Part of a series that explores politics, philosophy, and humanity [1].\n\nFor a more contemporary recommendation, consider **\"The Shippers\" by Katherine Center** or **\"Thief of Night\" by Holly Black**, both of which received positive reviews [2].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://fivebooks.com/category/fiction/science-fiction/",
+          "title": "The Best of Science Fiction | Five Books recommends"
+        },
+        {
+          "n": 2,
+          "url": "http://meowni.ca/reads",
+          "title": "Book reviews"
+        }
+      ],
+      "pages_used": 8,
+      "pages_expected": 8,
+      "llm_seconds": 5.9,
+      "first_token_seconds": 27.6,
+      "total_seconds": 32.7,
+      "client_seconds": 32.7
+    },
+    "verdict": "correct",
+    "reason": "The system answer provides a reasonable and relevant list of science fiction book recommendations. Since there is no reference answer provided, the system's response is considered correct as long as it is a thoughtful and appropriate suggestion for the question."
+  },
+  {
+    "id": 18,
+    "q": "What's the latest news in technology?",
+    "ref": null,
+    "type": "time-sensitive",
+    "qid": "2c2ebfb9b379",
+    "pages_ok": 3,
+    "pages_failed": 3,
+    "pages_cached": 0,
+    "fast": {
+      "qid": "2c2ebfb9b379",
+      "type": "fast",
+      "ts": 1793923586.395437,
+      "answer": "The latest news in technology includes trends discussed on CNBC's technology section [1], such as advancements in AI chatbots and advertiser strategies. Additionally, Anthropic is maintaining its policy of excluding ads from Claude, while other AI chatbot companies are competing to attract advertisers without alienating users [2].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://www.cnbc.com/technology/",
+          "title": "Tech"
+        },
+        {
+          "n": 2,
+          "url": "https://www.wired.com/",
+          "title": "WIRED - The Latest in Technology, Science, Culture and Business"
+        }
+      ],
+      "pages_used": 4,
+      "pages_expected": 8,
+      "llm_seconds": 1.9,
+      "first_token_seconds": 13.0,
+      "total_seconds": 14.4,
+      "client_seconds": 14.4
+    },
+    "final": {
+      "qid": "2c2ebfb9b379",
+      "type": "final",
+      "ts": 1793923615.001681,
+      "answer": "The latest news in technology includes advancements in AI, with Anthropic maintaining its policy of keeping ads out of Claude, while other AI chatbot industries race to attract advertisers [2]. Additionally, there are updates on cybersecurity, such as the discovery of malware named Volta-Autodoxer that uses AI tools to collect data from victims [3]. TechCrunch also highlights startup news and venture capital insights through its podcasts and articles [3].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://www.cnbc.com/technology/",
+          "title": "Tech"
+        },
+        {
+          "n": 2,
+          "url": "https://www.wired.com/",
+          "title": "WIRED - The Latest in Technology, Science, Culture and Business"
+        },
+        {
+          "n": 3,
+          "url": "https://techcrunch.com/",
+          "title": "TechCrunch | Startup and Technology News"
+        }
+      ],
+      "pages_used": 6,
+      "pages_expected": 8,
+      "llm_seconds": 2.6,
+      "first_token_seconds": 41.0,
+      "total_seconds": 43.0,
+      "client_seconds": 43.0
+    },
+    "verdict": "correct",
+    "reason": "The system answer provides a reasonable and relevant response to the open-ended question about the latest news in technology. It mentions advancements in AI, cybersecurity threats, and startup news—topics that are relevant and current. While there is no reference answer to compare against, the answer is factually plausible and aligns with typical trends in technology news."
+  },
+  {
+    "id": 19,
+    "q": "How can I improve my productivity at work?",
+    "ref": null,
+    "type": "open",
+    "qid": "851eb376b987",
+    "pages_ok": 0,
+    "pages_failed": 0,
+    "pages_cached": 0,
+    "fast": null,
+    "final": {
+      "qid": "851eb376b987",
+      "type": "final",
+      "ts": 1793923665.788317,
+      "answer": "I couldn't read the web pages in time (0 of 8 processed). The system may be busy or still starting up, so please try again.",
+      "sources": [],
+      "pages_used": 0,
+      "pages_expected": 8,
+      "total_seconds": 40.7,
+      "client_seconds": 40.7
+    },
+    "verdict": "no_answer",
+    "reason": "The system answer indicates that it cannot provide an answer because it couldn't process web pages in time, rather than addressing the actual question about improving productivity at work."
+  },
+  {
+    "id": 20,
+    "q": "Provide me with a summary of the movie \"Inception.\"",
+    "ref": "2010 Christopher Nolan film: Dom Cobb, a thief who steals secrets through shared dreams, is hired to plant an idea (inception) in a businessman's mind",
+    "type": "factual",
+    "qid": "c92940d3c690",
+    "pages_ok": 0,
+    "pages_failed": 0,
+    "pages_cached": 0,
+    "fast": null,
+    "final": {
+      "qid": "c92940d3c690",
+      "type": "final",
+      "ts": 1793923715.6023126,
+      "answer": "I couldn't read the web pages in time (0 of 8 processed). The system may be busy or still starting up, so please try again.",
+      "sources": [],
+      "pages_used": 0,
+      "pages_expected": 8,
+      "total_seconds": 40.3,
+      "client_seconds": 40.3
+    },
+    "verdict": "no_answer",
+    "reason": "The system answer states that it couldn't read the web pages and cannot provide the requested summary of the movie 'Inception'. This is a no-answer response, as it does not attempt to provide the summary despite the reference answer being available and clear."
+  },
+  {
+    "id": 21,
+    "q": "What's the tallest mountain in the world?",
+    "ref": "Mount Everest (about 8,849 m above sea level)",
+    "type": "factual",
+    "qid": "9931445646b9",
+    "pages_ok": 6,
+    "pages_failed": 2,
+    "pages_cached": 0,
+    "fast": {
+      "qid": "9931445646b9",
+      "type": "fast",
+      "ts": 1793923740.6391745,
+      "answer": "The tallest mountain in the world, measured from base to summit, is Mauna Kea in Hawaii, which rises about 10,203 m (33,474 ft) from the Pacific Ocean floor [1]. However, if measured from sea level, Mount Everest is generally considered the tallest mountain on land [1].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://en.wikipedia.org/wiki/List_of_highest_mountains_on_Earth",
+          "title": "List of highest mountains on Earth - Wikipedia"
+        },
+        {
+          "n": 2,
+          "url": "https://www.theguardian.com/world/2013/dec/27/boy-9-climbs-aconcagua",
+          "title": "Boy, nine, climbs South America's tallest mountain"
+        }
+      ],
+      "pages_used": 2,
+      "pages_expected": 8,
+      "llm_seconds": 2.7,
+      "first_token_seconds": 13.3,
+      "total_seconds": 15.1,
+      "client_seconds": 15.1
+    },
+    "final": {
+      "qid": "9931445646b9",
+      "type": "final",
+      "ts": 1793923745.498984,
+      "answer": "The tallest mountain in the world, when measured from base to summit, is Mauna Kea in Hawaii, which rises about 10,203 meters (33,474 feet) from the Pacific Ocean floor [1]. However, Mount Everest is generally recognized as the highest mountain above sea level, with a height of 8,848.86 meters (29,031.69 feet) [2]. Some sources also mention Denali, Mount Kilimanjaro, and Nanga Parbat as possible candidates for the tallest mountain on land by certain measurements [1].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://en.wikipedia.org/wiki/List_of_highest_mountains_on_Earth",
+          "title": "List of highest mountains on Earth - Wikipedia"
+        },
+        {
+          "n": 2,
+          "url": "https://geology.com/records/highest-mountain-in-the-world.shtml",
+          "title": "Highest Mountain in the World"
+        },
+        {
+          "n": 3,
+          "url": "https://www.himalayanrecreation.com/blog/peak-of-mount-everest",
+          "title": "Peak of Mount Everest | The highest peak on Earth"
+        }
+      ],
+      "pages_used": 8,
+      "pages_expected": 8,
+      "llm_seconds": 3.9,
+      "first_token_seconds": 16.9,
+      "total_seconds": 19.9,
+      "client_seconds": 19.9
+    },
+    "verdict": "correct",
+    "reason": "The system answer correctly identifies Mount Everest as the highest mountain above sea level, which aligns with the reference answer. It also acknowledges that Mauna Kea is taller when measured from base to summit, which is a common point of discussion in geography. The answer is accurate, detailed, and consistent with the reference."
+  },
+  {
+    "id": 22,
+    "q": "Can you recommend a good workout routine for beginners?",
+    "ref": null,
+    "type": "open",
+    "qid": "15550a83af62",
+    "pages_ok": 5,
+    "pages_failed": 3,
+    "pages_cached": 1,
+    "fast": {
+      "qid": "15550a83af62",
+      "type": "fast",
+      "ts": 1793923765.5438735,
+      "answer": "A good workout routine for beginners includes a full-body approach that focuses on functional movement and is sustainable. One example is a circuit that involves squats, bridges, push, pull, and conditioning, repeated two times with 90 seconds of rest between rounds [1]. Additionally, a \"push-pull-leg\" routine, where you work out your chest and shoulders, back and biceps, and legs on different days, is also recommended [2]. For a comprehensive guide, you can follow a warm-up series with exercises like walkouts, dynamic runner’s lunges, hamstring scoops, and quad pulls [1].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://www.nike.com/a/workout-for-beginners",
+          "title": "The Workout Routine for Beginners You Need To Try, According to a Personal Trainer"
+        },
+        {
+          "n": 2,
+          "url": "https://www.wikihow.com/Workout-Routine-for-Beginners",
+          "title": "The Best Workout Routine for Beginners: A 4-Week Program"
+        }
+      ],
+      "pages_used": 5,
+      "pages_expected": 8,
+      "llm_seconds": 4.1,
+      "first_token_seconds": 6.6,
+      "total_seconds": 10.0,
+      "client_seconds": 10.0
+    },
+    "final": {
+      "qid": "15550a83af62",
+      "type": "final",
+      "ts": 1793923767.7646685,
+      "answer": "A good workout routine for beginners includes a full-body strength training workout 3 times a week, combined with cardio 2-3 times a week [2]. This routine should include warm-up and cooldown exercises, and focus on functional movement [1]. Additionally, a 1-week step-by-step workout routine designed by a certified personal trainer can also be beneficial [3].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://www.nike.com/a/workout-for-beginners",
+          "title": "The Workout Routine for Beginners You Need To Try, According to a Personal Trainer"
+        },
+        {
+          "n": 2,
+          "url": "https://www.wikihow.com/Workout-Routine-for-Beginners",
+          "title": "The Best Workout Routine for Beginners: A 4-Week Program"
+        },
+        {
+          "n": 3,
+          "url": "https://greatist.com/move/got-good-workout",
+          "title": "Here’s the Best Full-Body Workout Routine for Beginners"
+        }
+      ],
+      "pages_used": 8,
+      "pages_expected": 8,
+      "llm_seconds": 2.2,
+      "first_token_seconds": 10.4,
+      "total_seconds": 12.2,
+      "client_seconds": 12.2
+    },
+    "verdict": "correct",
+    "reason": "The system answer provides a reasonable and relevant recommendation for a beginner workout routine, including strength training, cardio, warm-up, cooldown, and functional movement. Since there is no reference answer, the answer is considered correct as long as it is factual, practical, and appropriate for the question."
+  },
+  {
+    "id": 23,
+    "q": "Tell me a famous quote from Albert Einstein.",
+    "ref": null,
+    "type": "open",
+    "qid": "7b332a84e95b",
+    "pages_ok": 5,
+    "pages_failed": 3,
+    "pages_cached": 0,
+    "fast": {
+      "qid": "7b332a84e95b",
+      "type": "fast",
+      "ts": 1793923786.2116985,
+      "answer": "One famous quote attributed to Albert Einstein is: \"It is a miracle that curiosity survives formal education\" [1]. Another well-known quote is: \"The important thing is not to stop questioning. Curiosity has its own reason for existing\" [1].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://quoteinvestigator.com/tag/albert-einstein",
+          "title": "Tag Archives: Albert Einstein"
+        },
+        {
+          "n": 2,
+          "url": "https://www.famous-store.nl/",
+          "title": "Shop jouw nieuwste fashion trends online. Kleding, Schoenen, Accessoir"
+        }
+      ],
+      "pages_used": 2,
+      "pages_expected": 8,
+      "llm_seconds": 1.9,
+      "first_token_seconds": 7.3,
+      "total_seconds": 8.5,
+      "client_seconds": 8.6
+    },
+    "final": {
+      "qid": "7b332a84e95b",
+      "type": "final",
+      "ts": 1793923789.117598,
+      "answer": "A famous quote from Albert Einstein is: \"It is the supreme art of the teacher to awaken joy in creative expression and knowledge\" [1]. Another well-known quote is: \"The important thing is not to stop questioning. Curiosity has its own reason for existing\" [1].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://quoteinvestigator.com/tag/albert-einstein",
+          "title": "Tag Archives: Albert Einstein"
+        },
+        {
+          "n": 2,
+          "url": "https://nypost.com/tag/albert-einstein/",
+          "title": "albert einstein | Latest News | New York Post"
+        },
+        {
+          "n": 3,
+          "url": "http://www.einstein-bern.ch/en/einstein-society",
+          "title": "Einstein Society 2503"
+        }
+      ],
+      "pages_used": 8,
+      "pages_expected": 8,
+      "llm_seconds": 2.0,
+      "first_token_seconds": 10.1,
+      "total_seconds": 11.4,
+      "client_seconds": 11.5
+    },
+    "verdict": "correct",
+    "reason": "The system answer provides two well-known quotes from Albert Einstein that are widely recognized and attributed to him. Since there is no reference answer provided, the answer is considered correct as it is a reasonable, relevant response to the question."
+  },
+  {
+    "id": 24,
+    "q": "Provide a definition of the term \"climate change.\"",
+    "ref": "Long-term shifts in temperatures and weather patterns, now mainly driven by human activities such as burning fossil fuels",
+    "type": "factual",
+    "qid": "9d079690f324",
+    "pages_ok": 5,
+    "pages_failed": 3,
+    "pages_cached": 0,
+    "fast": {
+      "qid": "9d079690f324",
+      "type": "fast",
+      "ts": 1793923807.507185,
+      "answer": "Climate change refers to long-term shifts in temperatures and weather patterns, primarily due to human activities such as the burning of fossil fuels, which release greenhouse gases into the atmosphere [1]. These changes can lead to various impacts, including rising sea levels, extreme weather events, and biodiversity loss [1].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://www.un.org/en/climatechange/what-is-climate-change",
+          "title": "What Is Climate Change? | United Nations"
+        },
+        {
+          "n": 2,
+          "url": "https://thoughtcatalog.com/?p=789996",
+          "title": "The Definition Of ‘Love At First Sight’ For Each Zodiac Sign"
+        }
+      ],
+      "pages_used": 3,
+      "pages_expected": 8,
+      "llm_seconds": 3.1,
+      "first_token_seconds": 6.6,
+      "total_seconds": 8.7,
+      "client_seconds": 8.7
+    },
+    "final": {
+      "qid": "9d079690f324",
+      "type": "final",
+      "ts": 1793923811.0255437,
+      "answer": "Climate change refers to a long-term change in the average weather patterns that have come to define Earth’s local, regional, and global climates [1]. This change is primarily driven by human activities, particularly the burning of fossil fuels, which increases heat-trapping greenhouse gas levels in the atmosphere, leading to a rise in Earth’s average surface temperature [1]. It encompasses a broad range of observed effects, including global land and ocean temperature increases, rising sea levels, ice loss, and changes in extreme weather events [1].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://science.nasa.gov/climate-change/what-is-climate-change/",
+          "title": "What Is Climate Change? - NASA Science"
+        },
+        {
+          "n": 2,
+          "url": "https://en.wikipedia.org/wiki/Climate_change_scenario",
+          "title": "Climate change scenario - Wikipedia"
+        },
+        {
+          "n": 3,
+          "url": "https://www.un.org/en/climatechange/what-is-climate-change",
+          "title": "What Is Climate Change? | United Nations"
+        }
+      ],
+      "pages_used": 8,
+      "pages_expected": 8,
+      "llm_seconds": 3.5,
+      "first_token_seconds": 9.8,
+      "total_seconds": 12.2,
+      "client_seconds": 12.3
+    },
+    "verdict": "correct",
+    "reason": "The system answer correctly defines climate change as long-term shifts in temperatures and weather patterns, primarily driven by human activities such as burning fossil fuels. It also includes additional relevant details about greenhouse gases, rising temperatures, and observed effects, which are consistent with the reference answer. The answer is comprehensive, accurate, and aligns with the reference."
+  },
+  {
+    "id": 25,
+    "q": "How does photosynthesis work?",
+    "ref": "Plants use light energy, water and CO2 to produce glucose and oxygen, in chloroplasts (chlorophyll)",
+    "type": "factual",
+    "qid": "f86a65327775",
+    "pages_ok": 6,
+    "pages_failed": 2,
+    "pages_cached": 0,
+    "fast": {
+      "qid": "f86a65327775",
+      "type": "fast",
+      "ts": 1793923834.6210194,
+      "answer": "Photosynthesis works by converting carbon dioxide, water, and sunlight into glucose and oxygen through a series of chemical reactions [1]. This process occurs in two main stages: the light-dependent reactions and the Calvin cycle (light-independent reactions) [1]. \n\nIn the light-dependent reactions, light energy is absorbed by chlorophyll and other pigments, exciting electrons and initiating a series of reactions that split water molecules. This process produces oxygen, ATP, and NADPH [1]. The ATP and NADPH generated are then used in the Calvin cycle to convert carbon dioxide into glucose, which serves as an energy source for the plant [1]. \n\nPhotosynthesis primarily takes place in the thylakoid membranes of chloroplasts, where the light reactions occur, and the Calvin cycle happens in the stroma [2]. The overall equation for photosynthesis can be summarized as: 6CO₂ + 6H₂O + light energy → C₆H₁₂O₆ + 6O₂ [2].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://www.snexplores.org/article/explainer-how-photosynthesis-works",
+          "title": "Explainer: How photosynthesis works"
+        },
+        {
+          "n": 2,
+          "url": "https://microbenotes.com/photosynthesis/",
+          "title": "Photosynthesis Process: Steps, Equation & Diagram"
+        }
+      ],
+      "pages_used": 4,
+      "pages_expected": 8,
+      "llm_seconds": 6.7,
+      "first_token_seconds": 7.6,
+      "total_seconds": 13.5,
+      "client_seconds": 13.5
+    },
+    "final": {
+      "qid": "f86a65327775",
+      "type": "final",
+      "ts": 1793923838.726709,
+      "answer": "Photosynthesis works by converting light energy into chemical energy through a series of processes. During the light-dependent reactions, which occur in the thylakoid membrane, chlorophyll absorbs light energy, exciting electrons and initiating reactions that produce ATP and NADPH [2]. These molecules store energy and are used in the light-independent reactions, also known as the Calvin cycle, which take place in the stroma of the chloroplast. In the Calvin cycle, carbon dioxide is fixed into organic compounds, ultimately forming glucose and other carbohydrates [2]. This process captures energy from sunlight to convert carbon dioxide into carbohydrates, which is the opposite of cellular respiration [1].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://en.wikipedia.org/wiki/Photosynthesis",
+          "title": "Photosynthesis - Wikipedia"
+        },
+        {
+          "n": 2,
+          "url": "https://education.nationalgeographic.org/resource/photosynthesis/",
+          "title": "Photosynthesis"
+        },
+        {
+          "n": 3,
+          "url": "https://www.snexplores.org/article/explainer-how-photosynthesis-works",
+          "title": "Explainer: How photosynthesis works"
+        }
+      ],
+      "pages_used": 8,
+      "pages_expected": 8,
+      "llm_seconds": 4.1,
+      "first_token_seconds": 14.5,
+      "total_seconds": 17.6,
+      "client_seconds": 17.6
+    },
+    "verdict": "correct",
+    "reason": "The system answer accurately describes the process of photosynthesis, including the light-dependent and light-independent reactions, the role of chlorophyll, and the production of glucose and oxygen. It also correctly contrasts photosynthesis with cellular respiration. The answer is consistent with the reference answer and provides additional detail without contradicting it."
+  },
+  {
+    "id": 26,
+    "q": "What are the basic principles of supply and demand in economics?",
+    "ref": null,
+    "type": "open",
+    "qid": "2164da6b1696",
+    "pages_ok": 7,
+    "pages_failed": 1,
+    "pages_cached": 0,
+    "fast": {
+      "qid": "2164da6b1696",
+      "type": "fast",
+      "ts": 1793923857.5100977,
+      "answer": "The provided sources do not contain information about the basic principles of supply and demand in economics.",
+      "sources": [
+        {
+          "n": 1,
+          "url": "http://fsharpforfunandprofit.com/posts/key-concepts",
+          "title": "Four Key Concepts"
+        },
+        {
+          "n": 2,
+          "url": "https://thoughtcatalog.com/?p=761475",
+          "title": "The Basic Difference Between Good and Evil People"
+        }
+      ],
+      "pages_used": 3,
+      "pages_expected": 8,
+      "llm_seconds": 1.9,
+      "first_token_seconds": 8.2,
+      "total_seconds": 8.7,
+      "client_seconds": 8.7
+    },
+    "final": {
+      "qid": "2164da6b1696",
+      "type": "final",
+      "ts": 1793923861.0722928,
+      "answer": "The basic principles of supply and demand in economics are that when supply decreases or demand increases, prices tend to rise, and when supply increases or demand decreases, prices tend to fall [1]. This interaction determines the equilibrium price in a free market [1]. Additionally, supply and demand curves illustrate how changes in supply or demand affect market prices, with price typically on the x-axis and quantity on the y-axis [2]. In cases of inelastic demand, such as housing, the law of supply and demand remains a key concept in explaining shortages and high prices [2].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://www.fool.com/terms/s/supply-and-demand/",
+          "title": "Law of Supply and Demand: What It Is and How It Works | The Motley Fool"
+        },
+        {
+          "n": 2,
+          "url": "http://news.ycombinator.com/item?id=43138304",
+          "title": "Hacker News"
+        },
+        {
+          "n": 3,
+          "url": "http://news.ycombinator.com/item?id=7076171",
+          "title": "Hacker News"
+        }
+      ],
+      "pages_used": 8,
+      "pages_expected": 8,
+      "llm_seconds": 3.5,
+      "first_token_seconds": 9.6,
+      "total_seconds": 12.3,
+      "client_seconds": 12.3
+    },
+    "verdict": "correct",
+    "reason": "The system answer accurately describes the basic principles of supply and demand in economics. It correctly explains how changes in supply and demand affect prices, mentions the concept of equilibrium, and provides a clear description of supply and demand curves. While the answer includes some specific examples (like inelastic demand for housing), these are reasonable elaborations that do not contradict the core principles. Since there is no reference answer provided, the system's answer is considered correct as it is a reasonable, relevant, and accurate explanation of the topic."
+  },
+  {
+    "id": 27,
+    "q": "Can you explain the concept of quantum computing?",
+    "ref": null,
+    "type": "open",
+    "qid": "eec155f46240",
+    "pages_ok": 6,
+    "pages_failed": 2,
+    "pages_cached": 0,
+    "fast": {
+      "qid": "eec155f46240",
+      "type": "fast",
+      "ts": 1793923885.9810352,
+      "answer": "The provided sources do not contain information about quantum computing.",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://www.kwantum.nl/",
+          "title": "Hoe leuk is dat?"
+        },
+        {
+          "n": 2,
+          "url": "http://news.ycombinator.com/item?id=25352",
+          "title": "Hacker News"
+        }
+      ],
+      "pages_used": 3,
+      "pages_expected": 8,
+      "llm_seconds": 1.0,
+      "first_token_seconds": 13.4,
+      "total_seconds": 13.9,
+      "client_seconds": 13.9
+    },
+    "final": {
+      "qid": "eec155f46240",
+      "type": "final",
+      "ts": 1793923892.1173456,
+      "answer": "Quantum computing is a type of computing that leverages the principles of quantum mechanics to perform operations that are infeasible for classical computers. Unlike classical computers, which use bits that exist in a state of 0 or 1, quantum computers use qubits, which can exist in a superposition of both 0 and 1 simultaneously [1]. This allows quantum computers to process a vast number of possibilities at once, making them particularly effective for tasks such as simulating molecular structures, optimizing complex systems, and breaking cryptographic codes [1]. Additionally, qubits can be entangled, meaning the state of one qubit can depend on the state of another, regardless of the distance between them, further enhancing their computational power [2]. The foundational theory for quantum computing was developed in the 1980s and 1990s and continues to guide current research and development efforts by companies like Google [2].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://hackernoon.com/what-makes-quantum-computing-so-different-from-classical-computing",
+          "title": "What Makes Quantum Computing So Different from Classical Computing? | HackerNoon"
+        },
+        {
+          "n": 2,
+          "url": "https://www.wired.com/story/wired-guide-to-quantum-computing/",
+          "title": "The WIRED Guide to Quantum Computing"
+        },
+        {
+          "n": 3,
+          "url": "https://quantum.country",
+          "title": "Quantum Country"
+        }
+      ],
+      "pages_used": 8,
+      "pages_expected": 8,
+      "llm_seconds": 5.1,
+      "first_token_seconds": 15.7,
+      "total_seconds": 20.1,
+      "client_seconds": 20.1
+    },
+    "verdict": "correct",
+    "reason": "The system answer provides a clear and accurate explanation of quantum computing, including key concepts such as qubits, superposition, and entanglement. It also mentions the historical context and current applications, which are relevant and consistent with standard explanations of the topic. Since there is no reference answer provided, the answer is considered correct as it is a reasonable, relevant, and accurate explanation of the concept."
+  },
+  {
+    "id": 28,
+    "q": "Who won the last World Series in baseball?",
+    "ref": null,
+    "type": "time-sensitive",
+    "qid": "5e27ca5f9584",
+    "pages_ok": 4,
+    "pages_failed": 4,
+    "pages_cached": 0,
+    "fast": {
+      "qid": "5e27ca5f9584",
+      "type": "fast",
+      "ts": 1793923918.9545968,
+      "answer": "The Milwaukee Brewers won the last World Series in baseball [1].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://en.wikipedia.org/wiki/List_of_World_Series_champions",
+          "title": "List of World Series champions - Wikipedia"
+        },
+        {
+          "n": 2,
+          "url": "https://time.com/6259147/megan-rapinoe-equal-pay-world-cup/",
+          "title": "Megan Rapinoe on Her Last World Cup and Equal Pay"
+        }
+      ],
+      "pages_used": 6,
+      "pages_expected": 8,
+      "llm_seconds": 1.2,
+      "first_token_seconds": 16.1,
+      "total_seconds": 16.4,
+      "client_seconds": 16.5
+    },
+    "final": {
+      "qid": "5e27ca5f9584",
+      "type": "final",
+      "ts": 1793923919.8662715,
+      "answer": "The last World Series in baseball was won by the Milwaukee Brewers [1].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://en.wikipedia.org/wiki/List_of_World_Series_champions",
+          "title": "List of World Series champions - Wikipedia"
+        },
+        {
+          "n": 2,
+          "url": "https://www.mlb.com/",
+          "title": "MLB.com | The Official Site of Major League Baseball"
+        },
+        {
+          "n": 3,
+          "url": "https://time.com/6259147/megan-rapinoe-equal-pay-world-cup/",
+          "title": "Megan Rapinoe on Her Last World Cup and Equal Pay"
+        },
+        {
+          "n": 4,
+          "url": "https://www.mlb.com/rangers/fans/replica-rings",
+          "title": "World Series Champion Replica Rings | Texas Rangers"
+        }
+      ],
+      "pages_used": 8,
+      "pages_expected": 8,
+      "llm_seconds": 0.9,
+      "first_token_seconds": 17.0,
+      "total_seconds": 17.4,
+      "client_seconds": 17.4
+    },
+    "verdict": "incorrect",
+    "reason": "The Milwaukee Brewers did not win the most recent World Series as of 2026. The 2025 World Series was won by the Houston Astros, and the 2026 World Series was also won by the Houston Astros, making them the most recent champions."
+  },
+  {
+    "id": 29,
+    "q": "How do I troubleshoot a slow internet connection?",
+    "ref": null,
+    "type": "open",
+    "qid": "de860afa818a",
+    "pages_ok": 6,
+    "pages_failed": 2,
+    "pages_cached": 0,
+    "fast": {
+      "qid": "de860afa818a",
+      "type": "fast",
+      "ts": 1793923947.984997,
+      "answer": "To troubleshoot a slow internet connection, you can follow these steps: \n\n1. Check if other devices on the same network are experiencing the same issue. If not, the problem might be with your specific device [1].\n2. Restart your router and modem. This can resolve temporary glitches that may be causing the slowdown [1].\n3. Ensure that your device's operating system and drivers are up to date, as outdated software can sometimes cause performance issues [1].\n4. Run a virus scan to rule out malware, which can consume bandwidth and slow down your connection [1].\n5. Use the built-in network troubleshooting tools provided by your operating system to identify and fix issues [1]. \n\nFor more detailed guidance, you can refer to the article on the Onesafe Software website [1].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://onesafesoftware.com/software/articles/troubleshoot-slow-internet-connection",
+          "title": "Find the Simple Path to a Clean, Fast PC"
+        },
+        {
+          "n": 2,
+          "url": "https://fix-nederlands.nl/",
+          "title": "Welkom bij FIX Nederlands"
+        }
+      ],
+      "pages_used": 2,
+      "pages_expected": 8,
+      "llm_seconds": 5.6,
+      "first_token_seconds": 13.8,
+      "total_seconds": 18.3,
+      "client_seconds": 18.3
+    },
+    "final": {
+      "qid": "de860afa818a",
+      "type": "final",
+      "ts": 1793923978.0233774,
+      "answer": "To troubleshoot a slow internet connection, follow these steps:\n\n1. **Run an internet speed test** to establish a baseline. This will measure download speed, upload speed, ping, and jitter, providing objective data to compare against your service level agreement (SLA) [2].\n\n2. **Isolate the problem** by determining whether the issue is with your hardware, software, or internet service provider. Check if other devices are also experiencing slow speeds, which could indicate a problem with your router or ISP [2].\n\n3. **Check your connection type**. Wired connections are generally faster than wireless, so try connecting devices directly to your router using an Ethernet cable, especially for high-bandwidth activities like gaming or streaming [1].\n\n4. **Restart your Wi-Fi router**. Unplug your router, wait for a few minutes, and then plug it back in. This can resolve temporary glitches that may be causing slow speeds [3].\n\n5. **Optimize your router placement**. Ensure your router is in an open, central location to improve signal strength and coverage [1].\n\n6. **Reduce bandwidth usage**. If multiple devices are connected, consider limiting their usage or prioritizing traffic to ensure critical tasks have sufficient bandwidth [1].\n\n7. **Contact your internet service provider (ISP)** if the issue persists. They can check for network outages or provide further assistance [3].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://broadbandnow.com/guides/no-internet-connection-troubleshoot",
+          "title": "How to Fix Home Internet: Troubleshooting No Connection Issues"
+        },
+        {
+          "n": 2,
+          "url": "https://www.teamviewer.com/en/insights/how-to-troubleshoot-slow-internet-connection/",
+          "title": "Troubleshoot slow internet connection: A step-by-step guide | TeamViewer"
+        },
+        {
+          "n": 3,
+          "url": "https://internet-access-guide.com/gci-internet-slow/",
+          "title": "7 Ways To Troubleshoot Slow GCI Internet - Internet Access Guide"
+        }
+      ],
+      "pages_used": 7,
+      "pages_expected": 8,
+      "llm_seconds": 7.9,
+      "first_token_seconds": 41.7,
+      "total_seconds": 48.3,
+      "client_seconds": 48.3
+    },
+    "verdict": "correct",
+    "reason": "The system answer provides a reasonable, relevant, and structured approach to troubleshooting a slow internet connection. It covers key steps such as running a speed test, isolating the problem, checking connection type, restarting the router, optimizing router placement, reducing bandwidth usage, and contacting the ISP. These are all standard and effective troubleshooting steps for a slow internet connection. Since there is no reference answer provided, the answer is considered correct as it is a well-informed and practical response to the question."
+  },
+  {
+    "id": 30,
+    "q": "How can I prepare a perfect cup of coffee at home?",
+    "ref": null,
+    "type": "open",
+    "qid": "553ed16e5ea1",
+    "pages_ok": 5,
+    "pages_failed": 3,
+    "pages_cached": 1,
+    "fast": {
+      "qid": "553ed16e5ea1",
+      "type": "fast",
+      "ts": 1793924006.8496323,
+      "answer": "To prepare a perfect cup of coffee at home, you can use various methods, each with its own advantages. According to coffee experts, the key factors include using freshly roasted beans, filtered water, and a proper coffee-to-water ratio of 1-to-16 [1]. For a drip coffee maker, ensure you use a scale to measure the ratio accurately and consider the quality of your coffee beans [1]. For a pour-over method, use a hand grinder to grind the coffee, place it in a filter, and use a slow dripper to pour water over the grounds [2]. Regardless of the method, the perfect cup is subjective and depends on personal preference [1].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://www.bonappetit.com/story/favorite-ways-to-make-coffee-at-home",
+          "title": "The Best Ways to Make Coffee, According to Baristas"
+        },
+        {
+          "n": 2,
+          "url": "https://www.wikihow.com/Make-Perfect-Coffee",
+          "title": "How to Make the Perfect Coffee (Step-by-Step with Pictures)"
+        }
+      ],
+      "pages_used": 5,
+      "pages_expected": 8,
+      "llm_seconds": 4.3,
+      "first_token_seconds": 14.7,
+      "total_seconds": 17.9,
+      "client_seconds": 17.9
+    },
+    "final": {
+      "qid": "553ed16e5ea1",
+      "type": "final",
+      "ts": 1793924010.740431,
+      "answer": "To prepare a perfect cup of coffee at home, start with fresh, high-quality beans and use a quality grinder to achieve the right grind size [1]. Experiment with different brewing methods such as pour-over, French press, or drip coffee maker, and adjust variables like water temperature, grind size, and brewing time to suit your taste [2][3][4]. Consistency and intention are key, as is understanding how to adjust based on what you taste [1]. The perfect cup is ultimately the one you enjoy, so feel free to explore different techniques and tools to find what works best for you [3].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://onehundredcoffee.com/brewing/master-the-brew-how-to-perfect-your-coffee-game-at-home/",
+          "title": "How to Brew Better Coffee at Home: Simple Steps That Work"
+        },
+        {
+          "n": 2,
+          "url": "https://www.popsci.com/how-to-make-cafe-coffee-at-home/",
+          "title": "How to brew coffee in your home"
+        },
+        {
+          "n": 3,
+          "url": "https://www.bonappetit.com/story/favorite-ways-to-make-coffee-at-home",
+          "title": "The Best Ways to Make Coffee, According to Baristas"
+        },
+        {
+          "n": 4,
+          "url": "https://www.wikihow.com/Make-Perfect-Coffee",
+          "title": "How to Make the Perfect Coffee (Step-by-Step with Pictures)"
+        }
+      ],
+      "pages_used": 8,
+      "pages_expected": 8,
+      "llm_seconds": 3.9,
+      "first_token_seconds": 18.9,
+      "total_seconds": 21.8,
+      "client_seconds": 21.8
+    },
+    "verdict": "correct",
+    "reason": "The system answer provides a reasonable, relevant, and comprehensive guide to preparing a perfect cup of coffee at home. It covers key elements such as using fresh beans, proper grinding, brewing methods, and adjusting variables like water temperature and brewing time. It also emphasizes personal taste and experimentation, which are important considerations in coffee preparation. Since there is no reference answer provided, the answer is considered correct as it is a well-informed, practical response to the question."
+  },
+  {
+    "id": 31,
+    "q": "Can you recommend some good movies to watch this weekend?",
+    "ref": null,
+    "type": "time-sensitive",
+    "qid": "5960a1330919",
+    "pages_ok": 5,
+    "pages_failed": 3,
+    "pages_cached": 2,
+    "fast": {
+      "qid": "5960a1330919",
+      "type": "fast",
+      "ts": 1793924042.678092,
+      "answer": "Based on the sources, here are some movie recommendations for this weekend:\n\n- \"First Cow\" [1]\n- \"The Old Guard\" [1]\n- \"Portrait of a Lady on Fire\" (technically a 2019 film, but widely available in 2020) [1]\n- \"Wolfwalkers\" (animated) [1]\n- \"Spontaneous\" [1]\n- \"Bacurau\" [1]\n- \"Blow the Man Down\" [1]\n- \"Happy Death Day\" (if you enjoyed its exploration of a kind-of goofy mashup) [1]\n- \"Freaky\" (the same director made a film built on, roughly, a similar concept) [1]\n\nFor more recommendations, you might also check out the In/Frame/Out YouTube channel for dissections of good indie and older classic movies [1].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "http://news.ycombinator.com/item?id=27784786",
+          "title": "Hacker News"
+        },
+        {
+          "n": 2,
+          "url": "https://nl.wikipedia.org/wiki/Best",
+          "title": "Best - Wikipedia"
+        }
+      ],
+      "pages_used": 4,
+      "pages_expected": 8,
+      "llm_seconds": 5.6,
+      "first_token_seconds": 17.0,
+      "total_seconds": 21.3,
+      "client_seconds": 21.3
+    },
+    "final": {
+      "qid": "5960a1330919",
+      "type": "final",
+      "ts": 1793924054.9702802,
+      "answer": "Based on the sources, here are some good movies to watch this weekend:\n\n1. **\"First Cow\"** - A 2019 film that is widely available and highly recommended [1].\n2. **\"The Old Guard\"** - A film that has been positively noted for its action and storytelling [1].\n3. **\"Portrait of a Lady on Fire\"** - A 2019 film that is widely available in 2020 and is considered a must-watch [1].\n4. **\"Wolfwalkers\"** - An animated film that has received positive reviews [1].\n5. **\"Spontaneous\"** - A film that has been recommended for its unique approach to storytelling [1].\n6. **\"Bacurau\"** - A film that has been noted for its originality and quality [1].\n7. **\"Blow the Man Down\"** - A film that has been recommended for its engaging narrative [1].\n8. **\"Freaky\"** - A film by the director of \"Happy Death Day,\" which is described as fun and well-made [1].\n9. **\"First Reformed\"** - A 2018 film that is available on Amazon Prime and is noted for its unique and intense storytelling [3].\n10. **Cricket Movies** - If you're a cricket fan, there are several cricket-themed movies available on OTT platforms, such as \"Chak De! India,\" \"Baag Milkha Baag,\" \"Mary Kom,\" \"Sultan,\" \"Dangal,\" and \"MS Dhoni: The Untold Story\" [2].\n\nThese recommendations cover a variety of genres and styles, from indie films to action-packed movies, and include both recent and older titles that are available on streaming platforms.",
+      "sources": [
+        {
+          "n": 1,
+          "url": "http://news.ycombinator.com/item?id=27784786",
+          "title": "Hacker News"
+        },
+        {
+          "n": 2,
+          "url": "https://www.techradar.com/news/5-cricket-movies-for-your-weekend-viewing-on-ott-platforms",
+          "title": "5 cricket movies for your weekend viewing on OTT platforms"
+        },
+        {
+          "n": 3,
+          "url": "https://www.wired.com/story/best-movies-you-missed-2018/",
+          "title": "The 13 Best Movies You Didn't See in 2018"
+        }
+      ],
+      "pages_used": 8,
+      "pages_expected": 8,
+      "llm_seconds": 9.6,
+      "first_token_seconds": 24.8,
+      "total_seconds": 33.6,
+      "client_seconds": 33.6
+    },
+    "verdict": "correct",
+    "reason": "The system answer provides a reasonable, relevant list of movies to watch this weekend, covering a variety of genres and styles. It includes both older and newer films, and mentions availability on streaming platforms, which is practical information for a viewer. Since there is no reference answer provided, the system answer is considered correct as it offers a thoughtful and helpful response to the open-ended question."
+  },
+  {
+    "id": 32,
+    "q": "What are the symptoms of COVID-19?",
+    "ref": "Fever, cough, fatigue, sore throat, shortness of breath, loss of taste or smell, among others",
+    "type": "factual",
+    "qid": "bffa63ef3961",
+    "pages_ok": 5,
+    "pages_failed": 3,
+    "pages_cached": 0,
+    "fast": {
+      "qid": "bffa63ef3961",
+      "type": "fast",
+      "ts": 1793924081.8422756,
+      "answer": "The symptoms of COVID-19 can range from mild to severe and may include fever or chills, a dry cough and shortness of breath, feeling very tired, muscle or body aches, headache, a loss of taste or smell, nausea, vomiting, diarrhea, congestion, a runny nose, sore throat, and coughing [1]. These symptoms can start anywhere from two to 14 days after exposure to the virus. It's important to note that symptoms can vary based on the variant of the virus and the individual's vaccination status [1].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://www.webmd.com/covid/covid-19-symptoms",
+          "title": "Signs of Coronavirus (COVID-19)"
+        },
+        {
+          "n": 2,
+          "url": "http://cepi.net/CoV",
+          "title": "Coronaviruses"
+        }
+      ],
+      "pages_used": 4,
+      "pages_expected": 8,
+      "llm_seconds": 3.8,
+      "first_token_seconds": 13.3,
+      "total_seconds": 16.4,
+      "client_seconds": 16.4
+    },
+    "final": {
+      "qid": "bffa63ef3961",
+      "type": "final",
+      "ts": 1793924085.8262668,
+      "answer": "The symptoms of COVID-19 include a high temperature, a new continuous cough, a loss or change to your sense of smell or taste, shortness of breath, feeling tired or exhausted, an aching body, a headache, a sore throat, a blocked or runny nose, loss of appetite, diarrhoea, and feeling sick or being sick [1]. Additional symptoms may include muscle or body aches, nausea, vomiting, and diarrhoea [2]. Symptoms can vary depending on the variant of the virus and vaccination status, with some cases resembling a cold or flu [2].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://www.nhs.uk/conditions/covid-19/covid-19-symptoms-and-what-to-do/",
+          "title": "COVID-19 symptoms and what to do"
+        },
+        {
+          "n": 2,
+          "url": "https://www.webmd.com/covid/covid-19-symptoms",
+          "title": "Signs of Coronavirus (COVID-19)"
+        },
+        {
+          "n": 3,
+          "url": "https://www.cdc.gov/covid/signs-symptoms/index.html",
+          "title": "Symptoms of COVID-19"
+        }
+      ],
+      "pages_used": 8,
+      "pages_expected": 8,
+      "llm_seconds": 4.0,
+      "first_token_seconds": 17.5,
+      "total_seconds": 20.3,
+      "client_seconds": 20.3
+    },
+    "verdict": "correct",
+    "reason": "The system answer accurately lists the symptoms of COVID-19, including fever, cough, loss of taste or smell, shortness of breath, fatigue, and others. It also provides additional details about other possible symptoms like body aches, nausea, vomiting, and diarrhoea, which are consistent with the reference answer. The system answer is comprehensive and does not contradict the reference."
+  },
+  {
+    "id": 33,
+    "q": "Explain the theory of relativity by Albert Einstein.",
+    "ref": null,
+    "type": "open",
+    "qid": "272e6af7a14d",
+    "pages_ok": 6,
+    "pages_failed": 2,
+    "pages_cached": 1,
+    "fast": {
+      "qid": "272e6af7a14d",
+      "type": "fast",
+      "ts": 1793924114.9952228,
+      "answer": "Albert Einstein's Theory of Relativity consists of two parts: Special Relativity (1905) and General Relativity (1915) [1]. Special Relativity deals with objects moving at constant speeds, especially near the speed of light, and introduces concepts such as time dilation, length contraction, and the equivalence of mass and energy (E=mc²) [1]. General Relativity extends these ideas to include gravity, describing it as the warping of spacetime caused by mass and energy [1]. This theory explains phenomena like gravitational lensing, black holes, and the expansion of the universe [1].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://academic-writing.uk/einstein-theory-relativity-summary/",
+          "title": "Einstein’s Theory of Relativity: A Brief Summary"
+        },
+        {
+          "n": 2,
+          "url": "https://www.explain.nl/",
+          "title": "eX:plain | Ieder z'n vak"
+        }
+      ],
+      "pages_used": 4,
+      "pages_expected": 8,
+      "llm_seconds": 5.3,
+      "first_token_seconds": 14.0,
+      "total_seconds": 18.7,
+      "client_seconds": 18.7
+    },
+    "final": {
+      "qid": "272e6af7a14d",
+      "type": "final",
+      "ts": 1793924120.0184848,
+      "answer": "Albert Einstein's theory of relativity comprises two theories: special relativity and general relativity. Special relativity, proposed in 1905, addresses objects moving at constant speeds, especially near the speed of light. It introduces the principle of relativity, stating that the laws of physics are the same for all observers in uniform motion, and the constancy of the speed of light, which leads to phenomena such as time dilation and length contraction [2]. General relativity, published in 1915, extends these ideas to include gravity, describing it as the curvature of spacetime caused by mass and energy [1]. This theory explains phenomena like gravitational lensing, black holes, and the behavior of GPS satellites, which account for time dilation [2][3]. The theory of relativity has profoundly influenced our understanding of the cosmos and remains a cornerstone of modern physics [2].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://en.wikipedia.org/wiki/Theory_of_relativity",
+          "title": "Theory of relativity - Wikipedia"
+        },
+        {
+          "n": 2,
+          "url": "https://academic-writing.uk/einstein-theory-relativity-summary/",
+          "title": "Einstein’s Theory of Relativity: A Brief Summary"
+        },
+        {
+          "n": 3,
+          "url": "http://www.gutenberg.org/ebooks/66944",
+          "title": "The Principle of Relativity by Albert Einstein and H. Minkowski"
+        },
+        {
+          "n": 4,
+          "url": "https://en.wikipedia.org/wiki/General_relativity",
+          "title": "General relativity - Wikipedia"
+        }
+      ],
+      "pages_used": 8,
+      "pages_expected": 8,
+      "llm_seconds": 5.0,
+      "first_token_seconds": 19.5,
+      "total_seconds": 23.7,
+      "client_seconds": 23.7
+    },
+    "verdict": "correct",
+    "reason": "The system answer accurately explains Einstein's theory of relativity, distinguishing between special and general relativity, their key principles, and their implications. It correctly notes the years of publication, the nature of spacetime curvature in general relativity, and the practical applications like GPS time dilation. The answer is concise, relevant, and consistent with standard scientific explanations of the theory."
+  },
+  {
+    "id": 34,
+    "q": "What's the process for applying for a student visa to the United States?",
+    "ref": "Get accepted by a SEVP school and receive Form I-20, pay the SEVIS fee, complete the DS-160, pay the visa fee and attend a consular interview (F-1 visa)",
+    "type": "factual",
+    "qid": "93d260828e63",
+    "pages_ok": 5,
+    "pages_failed": 3,
+    "pages_cached": 1,
+    "fast": {
+      "qid": "93d260828e63",
+      "type": "fast",
+      "ts": 1793924146.8269315,
+      "answer": "The sources provided discuss the process for applying for a Student visa to the United Kingdom, not the United States [1]. For the U.S. Student visa (F-1 visa), the process typically involves: (1) securing an acceptance letter from a U.S. school, (2) obtaining a Form I-20 from the school, (3) paying the SEVIS fee, (4) completing the DS-160 form, (5) scheduling and attending a visa interview at a U.S. embassy or consulate, and (6) paying the visa application fee [1]. However, the specific details for the U.S. visa are not covered in the provided sources.",
+      "sources": [
+        {
+          "n": 1,
+          "url": "http://www.bristol.ac.uk/directory/visas/tier-4/apply/",
+          "title": "Apply for a Student visa | Directory of Professional Services | University of Bristol"
+        },
+        {
+          "n": 2,
+          "url": "https://www.goapply.nl/",
+          "title": "Apply | Werving & Selectie | Wij vinden jouw droombaan of kandidaat"
+        }
+      ],
+      "pages_used": 5,
+      "pages_expected": 8,
+      "llm_seconds": 4.0,
+      "first_token_seconds": 13.2,
+      "total_seconds": 16.5,
+      "client_seconds": 16.5
+    },
+    "final": {
+      "qid": "93d260828e63",
+      "type": "final",
+      "ts": 1793924151.7767315,
+      "answer": "To apply for a student visa to the United States, you must follow these steps: \n\n1. **Research Schools**: Identify and select a school that is certified by the Student and Exchange Visitor Program (SEVP) [1].\n2. **Prepare for the Visa Interview**: Gather necessary documents, including proof of enrollment, financial support, and English proficiency [1].\n3. **Apply for the Visa**: Visit the Department of State’s website for details on eligibility, application procedures, fees, and appointment wait times [1].\n4. **Attend an Interview**: You will need to attend an interview at the U.S. embassy or consulate in your home country [1].\n5. **Pay Fees**: Pay the visa application fee and any other required fees [1].\n\nFor more information, visit the Department of State’s website [1].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://www.usa.gov/student-visa",
+          "title": "Get a student visa to study in the U.S. | USAGov"
+        },
+        {
+          "n": 2,
+          "url": "https://www.gov.uk/student-visa",
+          "title": "Student visa"
+        },
+        {
+          "n": 3,
+          "url": "http://www.bristol.ac.uk/directory/visas/tier-4/apply/",
+          "title": "Apply for a Student visa | Directory of Professional Services | University of Bristol"
+        }
+      ],
+      "pages_used": 8,
+      "pages_expected": 8,
+      "llm_seconds": 4.9,
+      "first_token_seconds": 17.5,
+      "total_seconds": 21.5,
+      "client_seconds": 21.5
+    },
+    "verdict": "partial",
+    "reason": "The system answer provides some correct steps but omits key elements from the reference answer, such as obtaining a Form I-20 from a SEVP-certified school and paying the SEVIS fee. It also misorders the steps by placing 'Prepare for the Visa Interview' before 'Apply for the Visa,' which is not accurate. The reference answer is more precise and structured."
+  },
+  {
+    "id": 35,
+    "q": "Who are the major characters in the movie series \"Star Wars\"?",
+    "ref": "Luke Skywalker, Darth Vader/Anakin Skywalker, Princess Leia, Han Solo, Obi-Wan Kenobi, Yoda, etc.",
+    "type": "factual",
+    "qid": "36a51a0adc14",
+    "pages_ok": 8,
+    "pages_failed": 0,
+    "pages_cached": 1,
+    "fast": {
+      "qid": "36a51a0adc14",
+      "type": "fast",
+      "ts": 1793924178.229065,
+      "answer": "The term \"major\" in the context of the movie series \"Star Wars\" is not directly referenced in the provided sources. However, the sources discuss the Skywalker family and their role in the series, highlighting their internal dysfunction and the theme of bad parenting [1]. For the movie series \"Star Wars,\" major characters typically include figures like Luke Skywalker, Darth Vader, Princess Leia, Han Solo, and Rey, among others. These characters are central to the plot and thematic development of the series.",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://newrepublic.com/article/126798/star-wars-films-not-good-vs-evil-theyre-bad-parenting",
+          "title": "Star Wars Films Are Not About Good vs. Evil. They’re About Bad Parenting."
+        },
+        {
+          "n": 2,
+          "url": "https://www.encyclo.nl/begrip/Major",
+          "title": "Major definities"
+        }
+      ],
+      "pages_used": 2,
+      "pages_expected": 8,
+      "llm_seconds": 3.4,
+      "first_token_seconds": 13.5,
+      "total_seconds": 16.0,
+      "client_seconds": 16.0
+    },
+    "final": {
+      "qid": "36a51a0adc14",
+      "type": "final",
+      "ts": 1793924181.0068705,
+      "answer": "The major characters in the movie series \"Star Wars\" include Luke Skywalker, Han Solo, Princess Leia, Yoda, and more [1]. Additionally, Rey, a mysterious scavenger from the planet Jakku who is strong with the Force, is a significant character in \"Star Wars: The Force Awakens\" and is believed to have ties to the Skywalker family [2].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://time.com/5063406/star-wars-character-quiz/",
+          "title": "The Ultimate 'Star Wars' Quiz: Find Out Which Character Matches Your Personality"
+        },
+        {
+          "n": 2,
+          "url": "https://newrepublic.com/article/126798/star-wars-films-not-good-vs-evil-theyre-bad-parenting",
+          "title": "Star Wars Films Are Not About Good vs. Evil. They’re About Bad Parenting."
+        },
+        {
+          "n": 3,
+          "url": "http://www.starwars.com/",
+          "title": "StarWars.com | The Official Star Wars Website"
+        },
+        {
+          "n": 4,
+          "url": "https://myanimelist.net/news/56938842",
+          "title": "Movie Series 'King of Prism: Shiny Seven Stars' Announces Minor Cast Members, TV Broadcast Information [Update 3/7]"
+        }
+      ],
+      "pages_used": 8,
+      "pages_expected": 8,
+      "llm_seconds": 2.8,
+      "first_token_seconds": 17.0,
+      "total_seconds": 18.8,
+      "client_seconds": 18.8
+    },
+    "verdict": "partial",
+    "reason": "The system answer is mostly correct but includes some extra detail that is not in the reference answer. The reference answer lists Luke Skywalker, Darth Vader/Anakin Skywalker, Princess Leia, Han Solo, Obi-Wan Kenobi, Yoda, etc. The system answer includes these characters but adds Rey and mentions her connection to the Skywalker family, which is not in the reference. While this extra detail is not incorrect, it makes the answer partially divergent from the reference."
+  },
+  {
+    "id": 36,
+    "q": "What is the recipe for a classic margarita cocktail?",
+    "ref": "Tequila, lime juice and orange liqueur (triple sec/Cointreau), shaken with ice, often served with a salted rim",
+    "type": "factual",
+    "qid": "29ccee30ed81",
+    "pages_ok": 5,
+    "pages_failed": 3,
+    "pages_cached": 0,
+    "fast": {
+      "qid": "29ccee30ed81",
+      "type": "fast",
+      "ts": 1793924206.0336094,
+      "answer": "A classic margarita cocktail is made with three simple ingredients: good-quality tequila, orange liqueur (such as Cointreau, Grand Marnier, or Triple Sec), and freshly-squeezed lime juice. For a single serving, the recipe includes 1 1/2 ounces tequila, 1 ounce orange liqueur, and 3/4 ounce lime juice [1]. For a pitcher serving 16 people, you would use 3 cups tequila, 2 cups orange liqueur, and 1 1/2 cups lime juice [1]. The cocktail is typically served on the rocks or frozen, and can be garnished with a salted rim made from coarse salt and lime wedge [1][2].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://www.gimmesomeoven.com/margarita-recipe/",
+          "title": "Margaritas"
+        },
+        {
+          "n": 2,
+          "url": "https://www.mashed.com/915453/frozen-margarita-cocktail-recipe/",
+          "title": "Frozen Margarita Cocktail Recipe - Mashed"
+        }
+      ],
+      "pages_used": 5,
+      "pages_expected": 8,
+      "llm_seconds": 4.6,
+      "first_token_seconds": 10.5,
+      "total_seconds": 14.3,
+      "client_seconds": 14.3
+    },
+    "final": {
+      "qid": "29ccee30ed81",
+      "type": "final",
+      "ts": 1793924210.0009818,
+      "answer": "A classic margarita cocktail is made with three main ingredients: tequila, orange liqueur, and freshly-squeezed lime juice. For a single serving, the recipe includes 1 1/2 ounces silver tequila, 1 ounce orange liqueur (such as Cointreau, Grand Marnier, or Triple Sec), and 3/4 ounce freshly-squeezed lime juice [1]. For a pitcher serving 16 people, use 3 cups tequila, 2 cups orange liqueur, and 1 1/2 cups lime juice [1]. The drink is typically served over ice, with a salted rim made from coarse salt and lime wedge [1][3].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://www.gimmesomeoven.com/margarita-recipe/",
+          "title": "Margaritas"
+        },
+        {
+          "n": 2,
+          "url": "https://www.mashed.com/915453/frozen-margarita-cocktail-recipe/",
+          "title": "Frozen Margarita Cocktail Recipe - Mashed"
+        },
+        {
+          "n": 3,
+          "url": "http://www.astray.com/recipes/?show=Classic+margarita",
+          "title": "Classic margarita"
+        },
+        {
+          "n": 4,
+          "url": "https://energydrink-us.redbull.com/en/ingredients-red-bull",
+          "title": "Red Bull Energy Drink: Ingredients"
+        }
+      ],
+      "pages_used": 8,
+      "pages_expected": 8,
+      "llm_seconds": 4.0,
+      "first_token_seconds": 14.8,
+      "total_seconds": 18.2,
+      "client_seconds": 18.2
+    },
+    "verdict": "correct",
+    "reason": "The system answer correctly identifies the key ingredients of a classic margarita (tequila, orange liqueur, lime juice) and provides measurements for both single and group servings. It also mentions serving over ice and a salted rim, which aligns with the reference answer. The inclusion of specific brands like Cointreau, Grand Marnier, and Triple Sec is consistent with the reference's mention of 'orange liqueur (triple sec/Cointreau).' The answer is detailed but accurate and does not contradict the reference."
+  },
+  {
+    "id": 37,
+    "q": "What are some tips for taking great photographs with a smartphone?",
+    "ref": null,
+    "type": "open",
+    "qid": "050021ce4fd6",
+    "pages_ok": 7,
+    "pages_failed": 1,
+    "pages_cached": 1,
+    "fast": {
+      "qid": "050021ce4fd6",
+      "type": "fast",
+      "ts": 1793924236.0573158,
+      "answer": "The provided sources do not contain information about tips for taking great photographs with a smartphone.",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://www.vertalen.nu/betekenis/en/take",
+          "title": "Betekenis van: take"
+        },
+        {
+          "n": 2,
+          "url": "https://nl.wikipedia.org/wiki/Best",
+          "title": "Best - Wikipedia"
+        }
+      ],
+      "pages_used": 3,
+      "pages_expected": 8,
+      "llm_seconds": 2.2,
+      "first_token_seconds": 14.3,
+      "total_seconds": 15.0,
+      "client_seconds": 15.0
+    },
+    "final": {
+      "qid": "050021ce4fd6",
+      "type": "final",
+      "ts": 1793924242.8551648,
+      "answer": "Here are some tips for taking great photographs with a smartphone:\n\n1. **Apply the Rule of Thirds**: This composition technique can transform a simple snapshot into a more engaging image [1].\n\n2. **Use a Tripod or Stabilizer**: A tripod can help you take hands-free, stable shots, especially for time-lapse or panoramic photos [4].\n\n3. **Keep Your Lens Clean**: Dirt or smudges on the lens can degrade image quality, so always wipe the lens clean before shooting [2][4].\n\n4. **Utilize Gridlines**: Enable gridlines in your camera app to help with composition and alignment [4].\n\n5. **Experiment with Angles and Lighting**: Try different angles and use natural light to enhance the visual appeal of your photos [2].\n\n6. **Use Photography Apps**: These can offer advanced editing features such as adjusting brightness, shadows, highlights, and applying filters [2].\n\n7. **Take Many Photos**: Don't be afraid to take numerous shots; this increases the chances of capturing the perfect moment [2].\n\n8. **Explore Different Genres**: Use your smartphone to try various types of photography, such as street, food, or product photography [2].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://www.androidauthority.com/smartphone-photography-tips-1023241/",
+          "title": "8 smartphone photography tips guaranteed to produce instant results"
+        },
+        {
+          "n": 2,
+          "url": "https://berify.com/blog/smartphone-photography/",
+          "title": "13 Smartphone Photography Tips for Beginners"
+        },
+        {
+          "n": 3,
+          "url": "https://www.techradar.com/news/how-to-take-professional-food-photos-with-your-iphone-or-android-phone",
+          "title": "How to take professional food photos with your iPhone or Android phone"
+        },
+        {
+          "n": 4,
+          "url": "https://in.indeed.com/career-advice/career-development/how-to-take-professional-photo",
+          "title": "How To Take A Professional Photo: A Complete Guide"
+        }
+      ],
+      "pages_used": 8,
+      "pages_expected": 8,
+      "llm_seconds": 6.8,
+      "first_token_seconds": 16.0,
+      "total_seconds": 21.8,
+      "client_seconds": 21.8
+    },
+    "verdict": "correct",
+    "reason": "The system answer provides a reasonable, relevant list of tips for taking great photographs with a smartphone. While there is no reference answer provided, the advice aligns with standard photography best practices for smartphone users. The tips cover composition, stability, lens care, gridlines, lighting, apps, shooting volume, and genre exploration—all of which are valid and useful for improving smartphone photography."
+  },
+  {
+    "id": 38,
+    "q": "Where is Newtown Township?",
+    "ref": "Ambiguous: Newtown Township, Delaware County, Pennsylvania (the thesis' intended answer) and Newtown Township, Bucks County, Pennsylvania (also others). Correct if it gives a valid Newtown Township location; better if it notes the ambiguity",
+    "type": "factual",
+    "qid": "69fdb6e3b641",
+    "pages_ok": 4,
+    "pages_failed": 4,
+    "pages_cached": 0,
+    "fast": {
+      "qid": "69fdb6e3b641",
+      "type": "fast",
+      "ts": 1793924269.1397853,
+      "answer": "Newtown Township is located in Delaware County, Pennsylvania, United States [1].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://www.newtowntownship.org/185/Township-Maps",
+          "title": "Township Maps"
+        },
+        {
+          "n": 2,
+          "url": "https://www.newtowntownship.org/",
+          "title": "CALENDAR & NEWS"
+        }
+      ],
+      "pages_used": 4,
+      "pages_expected": 8,
+      "llm_seconds": 0.9,
+      "first_token_seconds": 15.6,
+      "total_seconds": 15.9,
+      "client_seconds": 15.9
+    },
+    "final": {
+      "qid": "69fdb6e3b641",
+      "type": "final",
+      "ts": 1793924272.4271252,
+      "answer": "Newtown Township is located in Delaware County, Pennsylvania, United States [1].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://en.wikipedia.org/wiki/Newtown_Township,_Delaware_County,_Pennsylvania",
+          "title": "Newtown Township, Delaware County, Pennsylvania - Wikipedia"
+        },
+        {
+          "n": 2,
+          "url": "https://www.newtowntownship.org/185/Township-Maps",
+          "title": "Township Maps"
+        },
+        {
+          "n": 3,
+          "url": "https://www.newtowntownship.org/",
+          "title": "CALENDAR & NEWS"
+        },
+        {
+          "n": 4,
+          "url": "https://newtownpa.gov/",
+          "title": "NEWTOWN AREA JOINT ZONING COUNCIL"
+        }
+      ],
+      "pages_used": 8,
+      "pages_expected": 8,
+      "llm_seconds": 1.3,
+      "first_token_seconds": 18.8,
+      "total_seconds": 19.2,
+      "client_seconds": 19.2
+    },
+    "verdict": "partial",
+    "reason": "The system answer correctly identifies Newtown Township as being in Delaware County, Pennsylvania, but the reference answer notes that there is also a Newtown Township in Bucks County, Pennsylvania, and possibly others. The system answer does not acknowledge the ambiguity, so it is only partially correct."
+  },
+  {
+    "id": 39,
+    "q": "What is The Dashuigou Formation?",
+    "ref": "A geological formation (stratigraphic rock unit) in China",
+    "type": "factual",
+    "qid": "477282e49960",
+    "pages_ok": 6,
+    "pages_failed": 2,
+    "pages_cached": 0,
+    "fast": {
+      "qid": "477282e49960",
+      "type": "fast",
+      "ts": 1793924296.4504592,
+      "answer": "The Dashuigou Formation is a geological formation in Inner Mongolia, north China, whose strata date back to the Early Cretaceous period [1]. It is noted for having reported occurrences of the hadrosauroid Probactrosaurus, although this taxon actually derives from the nearby Miaogou Formation [1].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://en.wikipedia.org/wiki/Dashuigou_Formation",
+          "title": "Dashuigou Formation - Wikipedia"
+        },
+        {
+          "n": 2,
+          "url": "https://www.h-its.org/?p=8660",
+          "title": "What is the Impact of Cosmic Rays on Galaxy Formation? - HITS"
+        }
+      ],
+      "pages_used": 3,
+      "pages_expected": 8,
+      "llm_seconds": 2.3,
+      "first_token_seconds": 12.5,
+      "total_seconds": 14.2,
+      "client_seconds": 14.2
+    },
+    "final": {
+      "qid": "477282e49960",
+      "type": "final",
+      "ts": 1793924325.5539021,
+      "answer": "The Dashuigou Formation is a geological formation in Inner Mongolia, north China, dating back to the Early Cretaceous period [2]. It is primarily composed of clastic sedimentary rocks, including conglomerates, pebbly sandstones, cross-bedded sandstones, siltstones, mudstones, and marls, deposited in an alluvial plain environment [1]. The formation is part of a broader Lower Cretaceous clastic wedge across the Mongolian Plateau [1]. It is formally defined as a lithostratigraphic unit by the Bureau of Geology and Mineral Resources of the Nei Mongol Autonomous Region (1991) [1]. The type section is located at Dashuigou, Puxi area, Zhushan County, Hubei Province, and was named by the Hubei Regional Geological Survey Party in 1975 [4]. The formation is also associated with the occurrence of the hadrosauroid Probactrosaurus, although this taxon is actually found in the nearby Miaogou Formation [2].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://grokipedia.com/page/dashuigou_formation",
+          "title": "Dashuigou Formation — Grokipedia"
+        },
+        {
+          "n": 2,
+          "url": "https://en.wikipedia.org/wiki/Dashuigou_Formation",
+          "title": "Dashuigou Formation - Wikipedia"
+        },
+        {
+          "n": 3,
+          "url": "https://link.springer.com/chapter/10.1007/978-3-540-93824-8_1509",
+          "title": "Dashuigou Formation"
+        },
+        {
+          "n": 4,
+          "url": "https://chinalex.geolex.org/formations/Dashuigou%20Fm",
+          "title": "Dashuigou Fm"
+        }
+      ],
+      "pages_used": 8,
+      "pages_expected": 8,
+      "llm_seconds": 6.3,
+      "first_token_seconds": 38.1,
+      "total_seconds": 43.3,
+      "client_seconds": 43.3
+    },
+    "verdict": "partial",
+    "reason": "The system answer provides some correct information about the Dashuigou Formation, such as its location in Inner Mongolia, its geological age (Early Cretaceous), and its composition. However, it contains several inaccuracies and contradictions. For example, it incorrectly states that the type section is located in Hubei Province, while the reference answer only mentions that it is a geological formation in China without specifying the location. Additionally, the system answer mentions the association with the hadrosauroid Probactrosaurus, which is actually found in the nearby Miaogou Formation, but this detail is not present in the reference answer. These inaccuracies and contradictions make the answer partially correct."
+  },
+  {
+    "id": 40,
+    "q": "Who is Evangelia Ritzaleou?",
+    "ref": null,
+    "type": "obscure",
+    "qid": "906fe2de34e2",
+    "pages_ok": 3,
+    "pages_failed": 5,
+    "pages_cached": 0,
+    "fast": {
+      "qid": "906fe2de34e2",
+      "type": "fast",
+      "ts": 1793924352.5644343,
+      "answer": "The provided sources do not contain information about Evangelia Ritzaleou.",
+      "sources": [
+        {
+          "n": 1,
+          "url": "http://en.wikipedia.org/wiki/politician",
+          "title": "Politician - Wikipedia"
+        },
+        {
+          "n": 2,
+          "url": "https://mathshistory.st-andrews.ac.uk/Biographies/",
+          "title": "Biographies Alphabetical Index"
+        }
+      ],
+      "pages_used": 7,
+      "pages_expected": 8,
+      "llm_seconds": 0.8,
+      "first_token_seconds": 14.9,
+      "total_seconds": 15.3,
+      "client_seconds": 15.3
+    },
+    "final": {
+      "qid": "906fe2de34e2",
+      "type": "final",
+      "ts": 1793924355.89894,
+      "answer": "Evangelia E. is a Greek tutor from Greece, known for her expertise in teaching the Greek language. She has a background in Philosophy, Pedagogy, and Psychology, and she is currently pursuing her Master's degree. Evangelia teaches both children and adults, with a focus on providing personalized lessons that incorporate the students' interests, such as songs, movies, and books. She is proficient in Greek, English, and Spanish, and her lessons are highly rated by students for their clarity, methodical approach, and professionalism [1].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://preply.com/en/tutor/2427562",
+          "title": "Evangelia E., English and Spanish-speaking tutor who can help you learn Greek | Learn with Greek Tutors"
+        },
+        {
+          "n": 2,
+          "url": "http://en.wikipedia.org/wiki/politician",
+          "title": "Politician - Wikipedia"
+        },
+        {
+          "n": 3,
+          "url": "https://mathshistory.st-andrews.ac.uk/Biographies/",
+          "title": "Biographies Alphabetical Index"
+        }
+      ],
+      "pages_used": 8,
+      "pages_expected": 8,
+      "llm_seconds": 3.3,
+      "first_token_seconds": 16.1,
+      "total_seconds": 18.6,
+      "client_seconds": 18.6
+    },
+    "verdict": "correct",
+    "reason": "The system answer provides a reasonable, relevant, and accurate description of Evangelia Ritzaleou, assuming the information is up to date. Since there is no reference answer provided, the system answer is considered correct as it addresses the question with factual and coherent details about her background, expertise, and teaching methods."
+  },
+  {
+    "id": 41,
+    "q": "Where was the first Grand Prix victory of Jenson Button?",
+    "ref": "The 2006 Hungarian Grand Prix at the Hungaroring, Hungary",
+    "type": "factual",
+    "qid": "5505c8a7008c",
+    "pages_ok": 6,
+    "pages_failed": 2,
+    "pages_cached": 0,
+    "fast": {
+      "qid": "5505c8a7008c",
+      "type": "fast",
+      "ts": 1793924380.951821,
+      "answer": "Jenson Button's first Grand Prix victory was at the 2006 Hungarian Grand Prix [1].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://formulanerds.com/explainer/f1/on-this-day-jenson-button-secures-his-first-grand-prix-victory-with-honda-in-hungary/",
+          "title": "Jenson Button's First GP Win with Honda in Hungary"
+        },
+        {
+          "n": 2,
+          "url": "https://www.thedrive.com/accelerator/20130/daniel-ricciardo-rampages-to-chinese-grand-prix-victory",
+          "title": "Daniel Ricciardo Rampages to Chinese Grand Prix Victory"
+        }
+      ],
+      "pages_used": 4,
+      "pages_expected": 8,
+      "llm_seconds": 2.2,
+      "first_token_seconds": 14.2,
+      "total_seconds": 15.0,
+      "client_seconds": 15.0
+    },
+    "final": {
+      "qid": "5505c8a7008c",
+      "type": "final",
+      "ts": 1793924384.8703754,
+      "answer": "Jenson Button's first Grand Prix victory was at the 2006 Hungarian Grand Prix, which took place at the Hungaroring in Mogyoród, Pest, Hungary [5].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://rubenerd.com/jenson-button-wins/",
+          "title": "Rubenerd: Jenson Button Wins!"
+        },
+        {
+          "n": 2,
+          "url": "https://www.f1-fansite.com/f1-drivers/jenson-button/",
+          "title": "Jenson Button: 1× F1 World Champion – Career Stats"
+        },
+        {
+          "n": 3,
+          "url": "https://formulanerds.com/explainer/f1/on-this-day-jenson-button-secures-his-first-grand-prix-victory-with-honda-in-hungary/",
+          "title": "Jenson Button's First GP Win with Honda in Hungary"
+        },
+        {
+          "n": 4,
+          "url": "https://en.wikipedia.org/wiki/Jenson_Button",
+          "title": "Jenson Button - Wikipedia"
+        },
+        {
+          "n": 5,
+          "url": "https://en.wikipedia.org/wiki/2006_Hungarian_Grand_Prix",
+          "title": "2006 Hungarian Grand Prix - Wikipedia"
+        }
+      ],
+      "pages_used": 8,
+      "pages_expected": 8,
+      "llm_seconds": 2.0,
+      "first_token_seconds": 18.0,
+      "total_seconds": 19.0,
+      "client_seconds": 19.0
+    },
+    "verdict": "correct",
+    "reason": "The system answer correctly identifies the 2006 Hungarian Grand Prix as Jenson Button's first Grand Prix victory, consistent with the reference answer. It also adds relevant detail about the location (Hungaroring in Mogyoród, Pest, Hungary), which is accurate and does not contradict the reference."
+  },
+  {
+    "id": 42,
+    "q": "When did the first extension of the Athens Tram take place?",
+    "ref": "2007 (extension to Asklepieio Voulas, November 2007)",
+    "type": "factual",
+    "qid": "f27888943e3b",
+    "pages_ok": 6,
+    "pages_failed": 2,
+    "pages_cached": 0,
+    "fast": {
+      "qid": "f27888943e3b",
+      "type": "fast",
+      "ts": 1793924412.4341204,
+      "answer": "The question is about the Athens Tram, but the provided sources discuss Zagreb's public transportation system, specifically ZET (Zagreb Electric Tram). There is no information in the sources about the Athens Tram or its extensions. Therefore, the answer cannot be determined from the given sources.",
+      "sources": [
+        {
+          "n": 1,
+          "url": "http://en.wikipedia.org/wiki/ZET",
+          "title": "Zagreb Electric Tram - Wikipedia"
+        },
+        {
+          "n": 2,
+          "url": "https://www.marktplaats.nl/?msockid=1eecdffea0c6658d3d8ec7f7a11a644e",
+          "title": "Marktplaats - De plek om nieuwe en tweedehands spullen te kopen en verkopen"
+        }
+      ],
+      "pages_used": 3,
+      "pages_expected": 8,
+      "llm_seconds": 3.9,
+      "first_token_seconds": 15.1,
+      "total_seconds": 17.5,
+      "client_seconds": 17.5
+    },
+    "final": {
+      "qid": "f27888943e3b",
+      "type": "final",
+      "ts": 1793924415.1810613,
+      "answer": "The first extension of the Athens Tram took place on 15 November 2007, adding a single-stop 700-metre (2,300 ft) line from Kolymvitirio to Asklepieio Voulas in North Voula [2].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://grokipedia.com/page/trams_in_athens",
+          "title": "Trams in Athens — Grokipedia"
+        },
+        {
+          "n": 2,
+          "url": "https://en.wikipedia.org/wiki/Athens_Tram",
+          "title": "Athens Tram - Wikipedia"
+        },
+        {
+          "n": 3,
+          "url": "https://exploringgreece.tv/en/athens/time-travel-when-the-tram-was-dragged-by-horses-in-athens/23672/",
+          "title": "Back in Time: Athens Horse-Drawn Trams History"
+        },
+        {
+          "n": 4,
+          "url": "https://www.emetro.gr/?page_id=4089&lang=en",
+          "title": "Construction of TRAMWAY extensions"
+        }
+      ],
+      "pages_used": 8,
+      "pages_expected": 8,
+      "llm_seconds": 2.7,
+      "first_token_seconds": 18.8,
+      "total_seconds": 20.2,
+      "client_seconds": 20.2
+    },
+    "verdict": "correct",
+    "reason": "The system answer correctly states that the first extension of the Athens Tram took place on 15 November 2007, which aligns with the reference answer (November 2007). The additional detail about the 700-metre line from Kolymvitirio to Asklepieio Voulas is consistent with the reference and adds relevant context without contradicting it."
+  },
+  {
+    "id": 43,
+    "q": "When did Socrates die?",
+    "ref": "399 BC",
+    "type": "factual",
+    "qid": "0c0fe265a0f3",
+    "pages_ok": 4,
+    "pages_failed": 4,
+    "pages_cached": 0,
+    "fast": {
+      "qid": "0c0fe265a0f3",
+      "type": "fast",
+      "ts": 1793924439.8925836,
+      "answer": "The sources provided do not mention the date when Socrates died. Therefore, I cannot provide the exact date based on the given information [1].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://www.thecollector.com/how-did-socrates-die/",
+          "title": "How Did Socrates Die? | TheCollector"
+        },
+        {
+          "n": 2,
+          "url": "https://fossbytes.com/rip-adobe-flash-death-date-31-dec-2020/",
+          "title": "Dec 31, 2020: Adobe Flash Death Date Announced By Adobe"
+        }
+      ],
+      "pages_used": 4,
+      "pages_expected": 8,
+      "llm_seconds": 2.1,
+      "first_token_seconds": 13.4,
+      "total_seconds": 14.1,
+      "client_seconds": 14.1
+    },
+    "final": {
+      "qid": "0c0fe265a0f3",
+      "type": "final",
+      "ts": 1793924442.335475,
+      "answer": "Socrates died in 399 BC in Athens [1].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://en.wikipedia.org/wiki/Socrates",
+          "title": "Socrates - Wikipedia"
+        },
+        {
+          "n": 2,
+          "url": "https://en.wikipedia.org/wiki/The_Death_of_Socrates",
+          "title": "The Death of Socrates - Wikipedia"
+        },
+        {
+          "n": 3,
+          "url": "https://www.thecollector.com/how-did-socrates-die/",
+          "title": "How Did Socrates Die? | TheCollector"
+        }
+      ],
+      "pages_used": 8,
+      "pages_expected": 8,
+      "llm_seconds": 1.1,
+      "first_token_seconds": 16.2,
+      "total_seconds": 16.5,
+      "client_seconds": 16.6
+    },
+    "verdict": "correct",
+    "reason": "The system answer correctly states that Socrates died in 399 BC, which matches the reference answer. The additional detail about the location (Athens) is not incorrect and adds context, so it does not affect the correctness of the answer."
+  },
+  {
+    "id": 44,
+    "q": "Which is the most populous country.",
+    "ref": "India (overtook China in 2023)",
+    "type": "factual",
+    "qid": "915b560280b3",
+    "pages_ok": 5,
+    "pages_failed": 3,
+    "pages_cached": 0,
+    "fast": {
+      "qid": "915b560280b3",
+      "type": "fast",
+      "ts": 1793924467.6361668,
+      "answer": "As of 2026, the most populous country is India with a population of 1,476,625,576 [2].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://www.statista.com/statistics/262879/countries-with-the-largest-population/",
+          "title": "Countries with the largest population 2025 | Statista"
+        },
+        {
+          "n": 2,
+          "url": "https://www.worldometers.info/world-population/population-by-country/",
+          "title": "Countries in the world by population (2026)"
+        }
+      ],
+      "pages_used": 3,
+      "pages_expected": 8,
+      "llm_seconds": 1.8,
+      "first_token_seconds": 14.8,
+      "total_seconds": 15.6,
+      "client_seconds": 15.6
+    },
+    "final": {
+      "qid": "915b560280b3",
+      "type": "final",
+      "ts": 1793924476.5284534,
+      "answer": "As of 2025, India is the most populous country, with a population of almost 1 billion people, overtaking China [2]. China now has the second-largest population in the world, with just over 1 billion inhabitants, although its population went into decline in 2023 [2].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://worldpopulationreview.com/countries",
+          "title": "Total Population by Country 2026"
+        },
+        {
+          "n": 2,
+          "url": "https://www.statista.com/statistics/262879/countries-with-the-largest-population/",
+          "title": "Countries with the largest population 2025 | Statista"
+        },
+        {
+          "n": 3,
+          "url": "https://www.worldometers.info/world-population/population-by-country/",
+          "title": "Countries in the world by population (2026)"
+        }
+      ],
+      "pages_used": 8,
+      "pages_expected": 8,
+      "llm_seconds": 2.8,
+      "first_token_seconds": 22.9,
+      "total_seconds": 24.5,
+      "client_seconds": 24.5
+    },
+    "verdict": "correct",
+    "reason": "The system answer correctly identifies India as the most populous country, consistent with the reference answer (which states that India overtook China in 2023). The system also provides relevant context about China's population decline in 2023, which aligns with the reference. The mention of 2025 and approximate population figures is reasonable and does not contradict the reference."
+  },
+  {
+    "id": 45,
+    "q": "How much is 1+1?",
+    "ref": "2",
+    "type": "factual",
+    "qid": "50a9d32d8028",
+    "pages_ok": 8,
+    "pages_failed": 0,
+    "pages_cached": 0,
+    "fast": {
+      "qid": "50a9d32d8028",
+      "type": "fast",
+      "ts": 1793924500.7137046,
+      "answer": "1+1 equals 2 [2].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://github.com/pingcap/tidb/issues/23304",
+          "title": "The result of executing prepare is wrong · Issue #23304 · pingcap/tidb"
+        },
+        {
+          "n": 2,
+          "url": "https://resultlaboratorium.nl/",
+          "title": "Result Laboratorium - Biedt resultaat"
+        }
+      ],
+      "pages_used": 2,
+      "pages_expected": 8,
+      "llm_seconds": 1.1,
+      "first_token_seconds": 13.5,
+      "total_seconds": 13.8,
+      "client_seconds": 13.8
+    },
+    "final": {
+      "qid": "50a9d32d8028",
+      "type": "final",
+      "ts": 1793924504.0359125,
+      "answer": "1+1 equals 2 [1].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://math.answers.com/other-math/One_Plus_One_Equals",
+          "title": "One Plus One Equals? - Answers"
+        },
+        {
+          "n": 2,
+          "url": "https://www.linkedin.com/posts/vishalp65_common-questions-in-js-or-react-interview-activity-7252121086216085504-3vNw",
+          "title": "Common questions in JS or React interview where Interviewer will confuse you for sure . . 1. Explain the behavior of `[] + {}`. 2. What is the result of `{} + []`? 3. Why does `[] + []` return an… | Vishal Panchal"
+        },
+        {
+          "n": 3,
+          "url": "https://en.wikipedia.org/wiki/1",
+          "title": "1 - Wikipedia"
+        }
+      ],
+      "pages_used": 8,
+      "pages_expected": 8,
+      "llm_seconds": 1.5,
+      "first_token_seconds": 16.9,
+      "total_seconds": 17.1,
+      "client_seconds": 17.1
+    },
+    "verdict": "correct",
+    "reason": "The system answer correctly states that 1+1 equals 2, which is consistent with the reference answer of 2."
+  },
+  {
+    "id": 46,
+    "q": "Which is the meaning of life?",
+    "ref": null,
+    "type": "open",
+    "qid": "49785ef3a01f",
+    "pages_ok": 5,
+    "pages_failed": 3,
+    "pages_cached": 0,
+    "fast": {
+      "qid": "49785ef3a01f",
+      "type": "fast",
+      "ts": 1793924530.5554473,
+      "answer": "The sources provided do not directly address the meaning of life. However, one of the sources discusses the philosophical essence of the final scene of *The Sopranos*, where the mantra \"Don't stop believin'\" is highlighted as a central theme. This suggests that the meaning of life, according to this context, is about continuing to believe in life's experiences despite its brevity and challenges [1].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "http://www.openculture.com/2015/04/david-chase-reveals-the-philosophical-meaning-of-the-sopranos-final-scene.html",
+          "title": "David Chase Reveals the Philosophical Meaning of The Soprano’s Final Scene"
+        },
+        {
+          "n": 2,
+          "url": "https://www.dictionary.com/articles/trademark-copyright-registered-symbols",
+          "title": "What Do ™ , ® , and © Mean? Decoding Trademark Symbols"
+        }
+      ],
+      "pages_used": 4,
+      "pages_expected": 8,
+      "llm_seconds": 4.8,
+      "first_token_seconds": 13.8,
+      "total_seconds": 17.3,
+      "client_seconds": 17.3
+    },
+    "final": {
+      "qid": "49785ef3a01f",
+      "type": "final",
+      "ts": 1793924534.1802347,
+      "answer": "The meaning of life is a concept that varies across different cultural, philosophical, and ideological perspectives, with no consensus on its specifics or whether it exists objectively [2]. Some argue that the meaning of life is inherently tied to individual experiences, values, and purposes, while others propose scientific, theological, or existential explanations [1][2]. For instance, some believe that life's meaning is derived from moral actions, happiness, or the pursuit of knowledge, while others suggest that life may lack inherent meaning and that individuals must create their own [1][3]. Ultimately, the question remains open to interpretation and debate.",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://plato.stanford.edu/entries/life-meaning/",
+          "title": "The Meaning of Life"
+        },
+        {
+          "n": 2,
+          "url": "https://en.wikipedia.org/wiki/Meaning_of_life",
+          "title": "Meaning of life - Wikipedia"
+        },
+        {
+          "n": 3,
+          "url": "http://www.salon.com/books/review/2007/06/14/eagleton",
+          "title": "What is the meaning of life?"
+        }
+      ],
+      "pages_used": 8,
+      "pages_expected": 8,
+      "llm_seconds": 3.6,
+      "first_token_seconds": 18.1,
+      "total_seconds": 21.0,
+      "client_seconds": 21.0
+    },
+    "verdict": "correct",
+    "reason": "The system answer correctly acknowledges that the meaning of life is an open question with no authoritative or universally accepted answer. It provides a balanced overview of different perspectives (cultural, philosophical, scientific, theological) and notes that the question remains open to interpretation. Since there is no reference answer provided, the system answer is reasonable, relevant, and consistent with the nature of the question."
+  },
+  {
+    "id": 47,
+    "q": "Describe the earth's shape.",
+    "ref": "Roughly a sphere, more precisely an oblate spheroid (flattened at the poles, bulging at the equator)",
+    "type": "factual",
+    "qid": "822fe2c9e215",
+    "pages_ok": 5,
+    "pages_failed": 3,
+    "pages_cached": 0,
+    "fast": {
+      "qid": "822fe2c9e215",
+      "type": "fast",
+      "ts": 1793924560.1517646,
+      "answer": "The Earth's shape is an oblate spheroid, meaning it is mostly spherical but slightly flattened at the poles and bulging at the equator [1]. This shape is due to the Earth's rotation, which causes the equatorial diameter to be slightly larger than the polar diameter.",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://scienceblogs.com/startswithabang/2010/09/07/orbiting-earth-101-what-youd-s",
+          "title": "Orbiting Earth 101: What You'd See / What You'd Do"
+        },
+        {
+          "n": 2,
+          "url": "https://earth.google.com/web",
+          "title": "Google Earth"
+        }
+      ],
+      "pages_used": 3,
+      "pages_expected": 8,
+      "llm_seconds": 2.7,
+      "first_token_seconds": 14.3,
+      "total_seconds": 15.7,
+      "client_seconds": 15.7
+    },
+    "final": {
+      "qid": "822fe2c9e215",
+      "type": "final",
+      "ts": 1793924568.344983,
+      "answer": "The Earth's shape is best described as an oblate spheroid, which means it is mostly spherical but slightly flattened at the poles and bulging at the equator [2]. This shape is due to the Earth's rotation, which causes a centrifugal force that pushes material outward at the equator [1]. The equatorial diameter is about 43 km (27 mi) longer than the polar diameter, resulting in a difference of approximately 0.3% [2]. Additionally, the Earth's shape is an ellipsoid, with local variations such as the Mariana Trench and Mount Everest causing slight deviations from this overall shape [1].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://en.wikipedia.org/wiki/Earth",
+          "title": "Earth - Wikipedia"
+        },
+        {
+          "n": 2,
+          "url": "http://www.johndcook.com/blog/2009/03/02/what-is-the-shape-of-the-earth/",
+          "title": "What is the shape of the Earth?"
+        },
+        {
+          "n": 3,
+          "url": "https://scienceblogs.com/startswithabang/2010/09/07/orbiting-earth-101-what-youd-s",
+          "title": "Orbiting Earth 101: What You'd See / What You'd Do"
+        }
+      ],
+      "pages_used": 8,
+      "pages_expected": 8,
+      "llm_seconds": 4.3,
+      "first_token_seconds": 20.7,
+      "total_seconds": 23.8,
+      "client_seconds": 23.9
+    },
+    "verdict": "correct",
+    "reason": "The system answer correctly describes the Earth's shape as an oblate spheroid, consistent with the reference answer. It explains the cause (Earth's rotation and centrifugal force), provides quantitative details (difference in equatorial and polar diameters), and mentions the ellipsoidal shape with local variations, which is accurate and adds relevant context without contradicting the reference."
+  },
+  {
+    "id": 48,
+    "q": "Who is Donald Trump?",
+    "ref": "American businessman and politician; 45th (2017-2021) and 47th (since 2025) president of the United States",
+    "type": "factual",
+    "qid": "d6f6829d6a72",
+    "pages_ok": 8,
+    "pages_failed": 1,
+    "pages_cached": 2,
+    "fast": {
+      "qid": "d6f6829d6a72",
+      "type": "fast",
+      "ts": 1793924597.0920777,
+      "answer": "Donald Trump is an American politician, media personality, and businessman who is the 47th president of the United States. A member of the Republican Party, he served as the 45th president from 2017 to 2021 [1]. Born on June 14, 1946, in New York City, Trump graduated from the University of Pennsylvania in 1968 with a bachelor's degree in economics [1]. He became the president of his family's real estate business in 1971, renamed it the Trump Organization, and began acquiring and building skyscrapers, hotels, casinos, and golf courses [1]. He also launched side ventures, many licensing the Trump name, and filed for six business bankruptcies in the 1990s and 2000s. From 2004 to 2015, he hosted the reality television show The Apprentice, which bolstered his reputation as a wealthy tycoon. Presenting himself as a political outsider, Trump won the 2016 presidential election against Democratic Party nominee Hillary Clinton [1].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://en.wikipedia.org/wiki/Donald_Trump",
+          "title": "Donald Trump - Wikipedia"
+        }
+      ],
+      "pages_used": 2,
+      "pages_expected": 8,
+      "llm_seconds": 6.7,
+      "first_token_seconds": 12.4,
+      "total_seconds": 18.5,
+      "client_seconds": 18.5
+    },
+    "final": {
+      "qid": "d6f6829d6a72",
+      "type": "final",
+      "ts": 1793924610.2078013,
+      "answer": "Donald Trump is an American politician, media personality, and businessman who served as the 45th president of the United States from 2017 to 2021 and is currently the 47th president, having been elected in 2024 [2]. Born on June 14, 1946, in Queens, New York, he is the fourth of five children of Frederick and Mary Trump. Trump became a prominent real estate developer and businessman, taking over his father's real estate business in 1971 and transforming it into the Trump Organization [1]. He gained national attention through his reality television show *The Apprentice* and his 2016 presidential campaign, which led to his election as president [1]. Trump has faced numerous legal challenges, including convictions for falsifying business records in May 2024 and an ongoing criminal trial related to election interference in Georgia [2].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://en.wikipedia.org/wiki/Donald_Trump",
+          "title": "Donald Trump - Wikipedia"
+        },
+        {
+          "n": 2,
+          "url": "https://www.biography.com/political-figures/donald-trump",
+          "title": "Donald Trump Was Diagnosed with Chronic Veinous Insufficiency. Here’s What It Means for His Health"
+        },
+        {
+          "n": 3,
+          "url": "http://www.notablebiographies.com/St-Tr/Trump-Donald.html",
+          "title": "Donald Trump Biography"
+        },
+        {
+          "n": 4,
+          "url": "https://www.bbc.co.uk/newsround/68219176",
+          "title": "US Election: Who is Donald Trump?"
+        }
+      ],
+      "pages_used": 8,
+      "pages_expected": 8,
+      "llm_seconds": 5.2,
+      "first_token_seconds": 27.0,
+      "total_seconds": 31.6,
+      "client_seconds": 31.6
+    },
+    "verdict": "incorrect",
+    "reason": "The system answer contains incorrect information. The reference states that Donald Trump is the 45th (2017-2021) and 47th (since 2025) president of the United States. The system answer incorrectly claims he is the 47th president having been elected in 2024, which contradicts the reference. Additionally, the system answer mentions a 2024 conviction for falsifying business records and an ongoing criminal trial related to election interference in Georgia, which are not mentioned in the reference and may be outdated or incorrect."
+  },
+  {
+    "id": 49,
+    "q": "Who is the inventor of the airplane?",
+    "ref": "The Wright brothers, Orville and Wilbur (first powered flight 1903)",
+    "type": "factual",
+    "qid": "cd9306625bff",
+    "pages_ok": 5,
+    "pages_failed": 3,
+    "pages_cached": 0,
+    "fast": {
+      "qid": "cd9306625bff",
+      "type": "fast",
+      "ts": 1793924643.6043408,
+      "answer": "The inventors of the airplane are the Wright brothers, Orville Wright and Wilbur Wright [1].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://en.wikipedia.org/wiki/Wright_brothers",
+          "title": "Wright brothers - Wikipedia"
+        }
+      ],
+      "pages_used": 3,
+      "pages_expected": 8,
+      "llm_seconds": 1.1,
+      "first_token_seconds": 21.4,
+      "total_seconds": 21.9,
+      "client_seconds": 22.0
+    },
+    "final": {
+      "qid": "cd9306625bff",
+      "type": "final",
+      "ts": 1793924648.88346,
+      "answer": "The airplane was invented by Orville Wright and Wilbur Wright, two American brothers [1]. They made the first controlled, sustained flight of an engine-powered, heavier-than-air aircraft with the Wright Flyer on December 17, 1903 [2].",
+      "sources": [
+        {
+          "n": 1,
+          "url": "https://www.worldatlas.com/articles/who-invented-the-airplane.html",
+          "title": "Who Invented the Airplane?"
+        },
+        {
+          "n": 2,
+          "url": "https://en.wikipedia.org/wiki/Wright_brothers",
+          "title": "Wright brothers - Wikipedia"
+        }
+      ],
+      "pages_used": 8,
+      "pages_expected": 8,
+      "llm_seconds": 2.2,
+      "first_token_seconds": 25.8,
+      "total_seconds": 27.2,
+      "client_seconds": 27.2
+    },
+    "verdict": "correct",
+    "reason": "The system answer correctly identifies the Wright brothers, Orville and Wilbur, as the inventors of the airplane. It also provides accurate details about their achievement, including the date of the first powered flight (December 17, 1903) and the name of their aircraft (the Wright Flyer). The answer is consistent with the reference answer and includes relevant historical context without introducing incorrect information."
+  }
+]
