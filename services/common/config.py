@@ -11,9 +11,13 @@ SEARCH_PROVIDER = os.getenv("SEARCH_PROVIDER", "tavily")
 TAVILY_API_KEY = os.getenv("TAVILY_API_KEY", "")  # from the wqa-secrets Secret, never the ConfigMap
 TAVILY_MAX_RESULTS = int(os.getenv("TAVILY_MAX_RESULTS", "8"))
 
-# "ollama" (local GPU, default) or "vertex" (Gemini + Vertex embeddings, for the cloud).
-# Each provider has its own embedding model, so give each its own QDRANT_COLLECTION and EMBED_DIM.
+# Chat: "ollama" (local GPU, default), "anthropic" (Claude API, the cloud setup) or "vertex" (Gemini).
+# Embeddings: "ollama" or "vertex". See services/common/llm.py.
+# Each embedding backend has its own model and size, so give each its own QDRANT_COLLECTION and EMBED_DIM.
 LLM_PROVIDER = os.getenv("LLM_PROVIDER", "ollama")
+EMBED_PROVIDER = os.getenv("EMBED_PROVIDER", "ollama" if LLM_PROVIDER == "ollama" else "vertex")
+LLM_MAX_TOKENS = int(os.getenv("LLM_MAX_TOKENS", "4096"))  # answers are a few paragraphs
+LLM_EFFORT = os.getenv("LLM_EFFORT", "low")                 # Claude only: search queries and short cited answers
 VERTEX_PROJECT = os.getenv("VERTEX_PROJECT", "web-qa-stream-nl")
 # Gemini 3.5 is served only on global / us / eu; on a free-trial account "eu" refuses some calls
 # ("requires an eligible paid billing account"), "global" worked every time (2026-12-03).
