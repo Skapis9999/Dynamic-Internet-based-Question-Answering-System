@@ -23,7 +23,9 @@ kind: Service
 metadata:
   name: api
 spec:
-  type: LoadBalancer
+  # Not LoadBalancer: on Docker Desktop that listens on 0.0.0.0, i.e. the whole local network,
+  # and the API has no login. Reach it with scripts/ui.ps1 (localhost only).
+  type: ClusterIP
   selector: { app: api }
   ports:
     - { name: http, port: 8000, targetPort: 8000 }

@@ -31,4 +31,4 @@ kubectl -n wqa delete pod -l spark-role=executor --field-selector=status.phase=F
 
 kubectl -n wqa wait kafka/wqa --for=condition=Ready --timeout=300s
 kubectl -n wqa get pods
-Write-Host "`nUI: http://localhost:8000  (or: kubectl -n wqa port-forward svc/api 8000:8000)"
+Write-Host "`nRun .\scripts\ui.ps1, then open http://localhost:8000 (the API is not exposed to the network)."

@@ -44,10 +44,11 @@ ollama pull qwen3:8b
 ollama pull qwen3-embedding:0.6b
 .\scripts\install-operators.ps1   # once: Strimzi, Spark Operator, KEDA
 .\scripts\deploy.ps1              # build images + apply k8s/base
+.\scripts\ui.ps1                  # port-forwards; keep it running
 ```
 
-Then open http://localhost:8000. If the LoadBalancer isn't reachable, run
-`kubectl -n wqa port-forward svc/api 8000:8000`.
+Then open http://localhost:8000. The API has no login, so it is only reachable from this machine
+(ClusterIP + port-forward), not from the local network.
 
 Search uses [Tavily](https://tavily.com) when a key is set, and SearXNG otherwise (or when Tavily
 fails or its credits run out). The key lives in a Secret, never in the repo:
