@@ -18,7 +18,7 @@ from . import config
 if config.LLM_PROVIDER == "anthropic":
     import anthropic
 
-    _claude = anthropic.Anthropic(timeout=60.0)  # key from ANTHROPIC_API_KEY (k8s Secret wqa-secrets)
+    _claude = anthropic.Anthropic(timeout=60.0)  # key from ANTHROPIC_API_KEY (k8s Secret wqa-anthropic)
     # Haiku is fast and cheap; these tasks (search queries, short cited answers) need little thinking.
     _CLAUDE_ARGS = {"max_tokens": config.LLM_MAX_TOKENS, "output_config": {"effort": config.LLM_EFFORT}}
 
