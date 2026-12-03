@@ -16,6 +16,7 @@ import trafilatura
 from qdrant_client import QdrantClient, models
 
 from services.common import config, llm
+from services.fetcher import netguard
 
 # Honest bot identification: Wikimedia (and others) 403 spoofed browser UAs.
 UA = ("WebQAStream/0.1 (research/education project; "
@@ -23,7 +24,9 @@ UA = ("WebQAStream/0.1 (research/education project; "
 # Footnote markers like [17] or [citation needed] would be confused with our own [n] citations.
 FOOTNOTE_RE = re.compile(r"\[(?:\d+|[a-z]|citation needed|note \d+|edit)\]", re.IGNORECASE)
 
-_http = httpx.Client(timeout=15, follow_redirects=True, headers={"User-Agent": UA})
+# Every request, redirects included, must go to a public address (netguard.py).
+_http = httpx.Client(timeout=15, follow_redirects=True, headers={"User-Agent": UA},
+                     event_hooks={"request": [netguard.request_hook]})
 _qdrant = QdrantClient(url=config.QDRANT_URL, timeout=30)  # default 5 s is too short when the node is busy
 
 CHUNK_CHARS = 1000
