@@ -102,6 +102,7 @@ spec:
           imagePullPolicy: Always   # same tag every build: always re-resolve to the newest local image
           command: ["python", "-m", "services.fetcher.main"]
           envFrom: [{ configMapRef: { name: wqa-config } }]
+          env: [{ name: MALLOC_ARENA_MAX, value: "2" }]   # see spark.yaml executor
           resources:
             requests: { memory: 128Mi, cpu: 100m }
             limits: { memory: 512Mi }

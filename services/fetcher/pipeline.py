@@ -3,6 +3,7 @@
 Chunks are stored per URL (not per question), so a page fetched for one question is
 reused by later questions while it is younger than CACHE_TTL_S.
 """
+import ctypes
 import re
 import threading
 import time
@@ -34,6 +35,17 @@ CACHE_TTL_S = 24 * 3600
 RETRY_STATUS = {429, 503}
 RETRY_403_HOSTS = ("wikipedia.org", "wikimedia.org", "wikidata.org", "wiktionary.org")
 RETRY_DELAYS = (1.0, 2.5)
+# Parsing a 3 MB page takes ~100 MB and glibc keeps most of it, so bound both page size and
+# parallel parsing. Larger pages are truncated: the main text comes first, references last.
+MAX_PAGE_BYTES = 4_000_000
+# One parse at a time per process: concurrent trafilatura/lxml extraction in threads crashed
+# with heap corruption (malloc_consolidate abort) and multiplied peak memory. Downloads stay
+# parallel; parsing is CPU-bound under the GIL anyway.
+_extract_lock = threading.Lock()
+try:  # glibc only (the Linux images); elsewhere freed memory is simply kept
+    _malloc_trim = ctypes.CDLL("libc.so.6").malloc_trim
+except (OSError, AttributeError):
+    _malloc_trim = None
 
 # Politeness: at most 2 concurrent requests per host from one process/executor.
 _host_locks: dict[str, threading.Semaphore] = defaultdict(lambda: threading.Semaphore(2))
@@ -64,29 +76,44 @@ def cached_chunks(url: str) -> int:
     return _qdrant.count(config.QDRANT_COLLECTION, count_filter=flt, exact=True).count
 
 
-def _get(url: str) -> httpx.Response:
+def _read_html(r: httpx.Response) -> str:
+    """Body of a streamed response, at most MAX_PAGE_BYTES; non-HTML is rejected unread."""
+    r.raise_for_status()
+    ctype = r.headers.get("content-type", "html")
+    if "html" not in ctype:
+        raise ValueError(f"not html: {ctype}")
+    body = bytearray()
+    for part in r.iter_bytes():
+        body += part
+        if len(body) >= MAX_PAGE_BYTES:
+            break
+    return bytes(body[:MAX_PAGE_BYTES]).decode(r.encoding or "utf-8", errors="replace")
+
+
+def _download(url: str) -> str:
     host = urlparse(url).netloc
     retry = RETRY_STATUS | ({403} if host.endswith(RETRY_403_HOSTS) else set())
     with _host_sem(url):
         for delay in (*RETRY_DELAYS, None):
-            r = _http.get(url)
-            if r.status_code not in retry or delay is None:
-                return r
+            with _http.stream("GET", url) as r:
+                if r.status_code not in retry or delay is None:
+                    return _read_html(r)
             time.sleep(delay)
-    return r
+    raise AssertionError("unreachable")
 
 
 def fetch_and_extract(url: str) -> tuple[str, str]:
-    r = _get(url)
-    r.raise_for_status()
-    if "html" not in r.headers.get("content-type", "html"):
-        raise ValueError(f"not html: {r.headers.get('content-type')}")
-    text = trafilatura.extract(r.text, include_comments=False, include_tables=True, favor_recall=True) or ""
-    text = FOOTNOTE_RE.sub("", text)
-    meta = trafilatura.extract_metadata(r.text)
+    html = _download(url)
+    with _extract_lock:  # one parse, text and title together
+        doc = trafilatura.bare_extraction(html, include_comments=False, include_tables=True,
+                                          favor_recall=True, with_metadata=True)
+        del html
+        if _malloc_trim:  # hand the parse's freed memory back to the OS (measured: 400 -> 130 MB)
+            _malloc_trim(0)
+    text = FOOTNOTE_RE.sub("", (doc.text if doc else None) or "")
     if len(text) < 200:
         raise ValueError("no meaningful text extracted")
-    return text, (meta.title if meta and meta.title else "")
+    return text, (doc.title or "")
 
 
 def chunk(text: str) -> list[str]:

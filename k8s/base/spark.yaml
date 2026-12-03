@@ -78,9 +78,12 @@ spec:
     cores: 1
     coreRequest: 250m
     memory: 512m
-    memoryOverhead: 512m
+    memoryOverhead: 512m   # the Python worker lives here; ~300 MB peak with 4 large pages
     labels: { part-of: wqa-spark }
     envFrom: [{ configMapRef: { name: wqa-config } }]
+    # glibc gives each thread its own heap that it rarely returns; with 4 fetch threads
+    # this alone added ~180 MB of peak memory (measured). 2 arenas cap that growth.
+    env: [{ name: MALLOC_ARENA_MAX, value: "2" }]
 ---
 # Spark UI: kubectl -n wqa port-forward svc/spark-ui 4040:4040
 apiVersion: v1
