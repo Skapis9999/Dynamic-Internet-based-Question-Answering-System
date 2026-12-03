@@ -49,6 +49,16 @@ ollama pull qwen3-embedding:0.6b
 Then open http://localhost:8000. If the LoadBalancer isn't reachable, run
 `kubectl -n wqa port-forward svc/api 8000:8000`.
 
+Search uses [Tavily](https://tavily.com) when a key is set, and SearXNG otherwise (or when Tavily
+fails or its credits run out). The key lives in a Secret, never in the repo:
+
+```powershell
+kubectl -n wqa create secret generic wqa-secrets --from-literal=TAVILY_API_KEY=tvly-...
+kubectl -n wqa rollout restart deployment searcher
+```
+
+The free plan has 1000 credits a month; each question uses 3 (one per search query).
+
 Useful commands:
 
 ```powershell
@@ -119,5 +129,5 @@ grades the single final answer, so the numbers are related but not directly comp
 - [x] **Phase 1**: replace the fetcher with Spark Structured Streaming
 - [x] **Phase 2**: URL cache, per-domain rate limiting, ambiguity handling, streaming tokens, evaluation on the thesis questions
 - [x] **Phase 3**: Strimzi (Kafka operator), Spark Operator, KEDA autoscaling on consumer lag
-- [ ] Unified search API (Tavily) instead of scraping engines through SearXNG
-- [ ] **Phase 4**: Prometheus/Grafana, Kafka UI
+- [x] **Phase 4**: Prometheus/Grafana, Kafka UI
+- [x] Unified search API (Tavily), SearXNG as fallback

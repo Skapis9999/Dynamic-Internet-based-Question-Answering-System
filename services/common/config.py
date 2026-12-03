@@ -6,6 +6,11 @@ OLLAMA_URL = os.getenv("OLLAMA_URL", "http://host.docker.internal:11434")
 QDRANT_URL = os.getenv("QDRANT_URL", "http://qdrant:6333")
 SEARXNG_URL = os.getenv("SEARXNG_URL", "http://searxng:8080")
 
+# "tavily" (falls back to SearXNG on any error, or without a key) or "searxng".
+SEARCH_PROVIDER = os.getenv("SEARCH_PROVIDER", "tavily")
+TAVILY_API_KEY = os.getenv("TAVILY_API_KEY", "")  # from the wqa-secrets Secret, never the ConfigMap
+TAVILY_MAX_RESULTS = int(os.getenv("TAVILY_MAX_RESULTS", "8"))
+
 LLM_MODEL = os.getenv("LLM_MODEL", "qwen3:8b")
 # With 8 GB of VRAM, 8192 left the LLM + embedder so close to full that concurrent requests froze
 # the GPU for minutes (reproduced with a stress test). Prompts are ~2-3k tokens, so 4096 is enough.

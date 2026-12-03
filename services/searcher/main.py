@@ -1,8 +1,9 @@
-"""Stage 1: question -> search queries (LLM) -> SearXNG -> one Kafka message per URL.
+"""Stage 1: question -> search queries (LLM) -> Tavily or SearXNG -> one Kafka message per URL.
 
 Successor of the thesis' findImportantWord + searchAuto, with the LLM writing the queries.
 """
 import json
+import time
 from urllib.parse import urldefrag, urlparse
 
 import httpx
@@ -38,10 +39,43 @@ def plan_queries(question: str) -> list[str]:
     return [question] + [q for q in queries if q.lower() != question.lower()][: config.NUM_QUERIES]
 
 
-def search(query: str) -> list[dict]:
+TAVILY_URL = "https://api.tavily.com/search"
+# Invalid key (401) or credits used up (432 plan, 433 pay-as-you-go): retrying is pointless for a while.
+TAVILY_HARD_ERRORS = {401, 432, 433}
+TAVILY_PAUSE_S = 3600
+_tavily_paused_until = 0.0
+
+
+def search_searxng(query: str) -> list[dict]:
     r = http.get(f"{config.SEARXNG_URL}/search", params={"q": query, "format": "json", "language": "en"})
     r.raise_for_status()
     return r.json().get("results", [])
+
+
+def search_tavily(query: str) -> list[dict]:
+    """Basic search: 1 API credit per call."""
+    r = http.post(TAVILY_URL, headers={"Authorization": f"Bearer {config.TAVILY_API_KEY}"}, json={
+        "query": query, "search_depth": "basic", "max_results": config.TAVILY_MAX_RESULTS,
+        "include_answer": False, "include_raw_content": False,
+    })
+    r.raise_for_status()
+    return r.json().get("results", [])
+
+
+def search(query: str) -> tuple[list[dict], str]:
+    """Results ({url, title, ...}) and the provider that gave them."""
+    global _tavily_paused_until
+    if config.SEARCH_PROVIDER == "tavily" and config.TAVILY_API_KEY and time.time() >= _tavily_paused_until:
+        try:
+            return search_tavily(query), "tavily"
+        except Exception as e:
+            status = getattr(getattr(e, "response", None), "status_code", None)
+            if status in TAVILY_HARD_ERRORS:
+                _tavily_paused_until = time.time() + TAVILY_PAUSE_S
+                log.error("Tavily refused (HTTP %s): using SearXNG for the next %d s", status, TAVILY_PAUSE_S)
+            else:
+                log.warning("Tavily failed for %r (%s), falling back to SearXNG", query, e)
+    return search_searxng(query), "searxng"
 
 
 def handle(_topic: str, msg: dict) -> None:
@@ -52,10 +86,12 @@ def handle(_topic: str, msg: dict) -> None:
     bus.emit_event(producer, qid, "queries", queries=queries)
 
     # Round-robin merge across queries so every query contributes its best hits.
-    per_query = []
+    per_query, providers = [], []
     for q in queries:
         try:
-            per_query.append(search(q))
+            results, provider = search(q)
+            per_query.append(results)
+            providers.append(provider)
         except Exception as e:
             log.warning("search failed for %r: %s", q, e)
     seen, picked = set(), []
@@ -72,7 +108,7 @@ def handle(_topic: str, msg: dict) -> None:
             seen.add(url)
             picked.append({"url": url, "title": res.get("title", "")})
 
-    bus.emit_event(producer, qid, "urls", urls=picked)
+    bus.emit_event(producer, qid, "urls", urls=picked, search=sorted(set(providers)))
     if not picked:
         bus.emit_event(producer, qid, "final", answer="I couldn't find any web pages for this question.", sources=[])
         return
