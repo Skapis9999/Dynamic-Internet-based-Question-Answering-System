@@ -62,14 +62,14 @@ foreach ($s in "wqa-anthropic", "wqa-secrets") {
 }
 
 Write-Host "== Kubernetes manifests (k8s/overlays/gke)"
-Invoke-Kube apply -k k8s/overlays/gke
+Invoke-Kube apply -k k8s/overlays/gke
 if (-not $NoBuild) {
-Invoke-Kube -n wqa rollout restart deployment -l part-of=wqa-app
-Invoke-Kube -n wqa delete pod -l "spark-role=driver,sparkoperator.k8s.io/app-name=wqa-fetcher" --ignore-not-found
+Invoke-Kube -n wqa rollout restart deployment -l part-of=wqa-app
+Invoke-Kube -n wqa delete pod -l "spark-role=driver,sparkoperator.k8s.io/app-name=wqa-fetcher" --ignore-not-found
 }
-Invoke-Kube -n wqa delete pod -l spark-role=executor --field-selector=status.phase=Failed --ignore-not-found
+Invoke-Kube -n wqa delete pod -l spark-role=executor --field-selector=status.phase=Failed --ignore-not-found
 Write-Host "waiting for Kafka (first time: several minutes, Autopilot adds nodes on demand)"
-Invoke-Kube -n wqa wait kafka/wqa --for=condition=Ready --timeout=1200s
+Invoke-Kube -n wqa wait kafka/wqa --for=condition=Ready --timeout=1200s
 
 Write-Host "== Internal addresses for Cloud Run"
 $kafka = Wait-For "Kafka's internal load balancer" {
@@ -81,14 +81,24 @@ Write-Host "Kafka $kafka, Redis $redis"
 Write-Host "== Cloud Run service wqa"
 $digest = (& gcloud.cmd artifacts docker images describe "$REPO/app:live" --project $P --format="value(image_summary.digest)").Trim()
 # XFF_HOPS=0: Cloud Run's front end appends the caller's address as the last X-Forwarded-For entry.
-$vars = "^;^KAFKA_BOOTSTRAP=$kafka;REDIS_URL=redis://${redis}:6379/0;ACCESS_CONTROL=on;GEO_ALLOW_COUNTRIES=NL,GR;" +
-        "XFF_HOPS=0;GOOGLE_CLIENT_ID=$CLIENT_ID;HIBERNATION=on"
+# A file, not --set-env-vars: gcloud.cmd goes through cmd.exe, which eats the ^ of gcloud's ^;^ delimiter
+# syntax (needed for the comma in NL,GR), and the variables arrive merged into two broken ones.
+$vars = Join-Path $env:TEMP "wqa-run-env.yaml"
+@"
+KAFKA_BOOTSTRAP: "$kafka"
+REDIS_URL: "redis://${redis}:6379/0"
+ACCESS_CONTROL: "on"
+GEO_ALLOW_COUNTRIES: "NL,GR"
+XFF_HOPS: "0"
+GOOGLE_CLIENT_ID: "$CLIENT_ID"
+HIBERNATION: "on"
+"@ | Set-Content -Encoding ascii $vars
 # --no-cpu-throttling: the API's Kafka consumer thread must run between requests.
 # Max 2 instances; each one reads every event (own consumer group), so any instance can stream any answer.
 Invoke-Gcloud run deploy wqa --region=$R --image="$REPO/app@$digest" --service-account="wqa-run@$P.iam.gserviceaccount.com" `
     --port=8000 --cpu=1 --memory=512Mi --no-cpu-throttling --min-instances=0 --max-instances=2 `
     --concurrency=40 --timeout=360 --network=wqa --subnet=wqa-ew4 --vpc-egress=private-ranges-only `
-    --allow-unauthenticated --set-env-vars=$vars
-Invoke-Kube -n wqa get pods
+    --allow-unauthenticated --env-vars-file=$vars
+Invoke-Kube -n wqa get pods
 $url = (& gcloud.cmd run services describe wqa --region=$R --project $P --format="value(status.url)").Trim()
 Write-Host "`nLive at $url"
