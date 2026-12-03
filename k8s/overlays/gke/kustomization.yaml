@@ -1,0 +1,53 @@
+# Google Cloud: GKE Autopilot (europe-west4) runs everything except the API, which runs on
+# Cloud Run (free HTTPS URL, no domain needed) and reaches Kafka and Redis through internal
+# load balancers in the wqa VPC. Deployed by scripts/gcp-deploy.ps1; infrastructure in scripts/gcp-setup.ps1.
+#
+# Differences from the local setup (k8s/base):
+#  - Claude answers (Anthropic API), Vertex AI embeds (768 dims, own Qdrant collection); no Ollama.
+#  - Every workload runs on Spot capacity (about a third of the price; Google may stop a pod at any
+#    time, Kubernetes restarts it). Grace period 25 s: the most Autopilot gives Spot pods.
+#  - Kafka gets a second listener behind an internal load balancer, for Cloud Run.
+#  - Redis holds the API's daily question counters.
+#  - Hibernation: the sleeper scales the workers to zero after 20 quiet minutes (sleeper.yaml).
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: wqa
+resources:
+  - ../../base
+  - redis.yaml
+  - sleeper.yaml
+images:
+  - name: wqa-app
+    newName: europe-west4-docker.pkg.dev/web-qa-stream-nl/wqa/app
+    newTag: live
+patches:
+  - path: config.yaml
+  - path: kafka.yaml
+  # The public API runs on Cloud Run. The in-cluster api (ClusterIP, no access control) stays as the
+  # admin entry point for the eval and tests, reachable only with cluster credentials:
+  #   kubectl --context gke_web-qa-stream-nl_europe-west4_wqa -n wqa port-forward svc/api 8000:8000
+  - target: { kind: Deployment }
+    patch: |-
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata: { name: any }
+      spec:
+        template:
+          spec:
+            nodeSelector: { cloud.google.com/gke-spot: "true" }
+            terminationGracePeriodSeconds: 25
+  - target: { kind: StatefulSet }
+    patch: |-
+      apiVersion: apps/v1
+      kind: StatefulSet
+      metadata: { name: any }
+      spec:
+        template:
+          spec:
+            nodeSelector: { cloud.google.com/gke-spot: "true" }
+            terminationGracePeriodSeconds: 25
+  - target: { kind: SparkApplication, name: wqa-fetcher }
+    patch: |-
+      - { op: replace, path: /spec/image, value: europe-west4-docker.pkg.dev/web-qa-stream-nl/wqa/spark:live }
+      - { op: add, path: /spec/driver/nodeSelector, value: { cloud.google.com/gke-spot: "true" } }
+      - { op: add, path: /spec/executor/nodeSelector, value: { cloud.google.com/gke-spot: "true" } }

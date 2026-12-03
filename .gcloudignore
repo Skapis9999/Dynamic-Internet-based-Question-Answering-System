@@ -1,0 +1,12 @@
+# What `gcloud builds submit` does NOT upload: only the Dockerfiles' inputs are needed.
+.gcloudignore
+.git
+.gitignore
+#!include:.gitignore
+eval/
+k8s/
+scripts/
+tests/
+docs/
+*.md
+NEXT_STEPS.md

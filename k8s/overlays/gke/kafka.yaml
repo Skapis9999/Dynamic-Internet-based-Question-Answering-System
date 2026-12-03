@@ -1,0 +1,62 @@
+# Kafka on GKE: Spot pods, plus a listener on an internal load balancer for the API on Cloud Run.
+# Lists replace the base's lists here (custom resource), so "plain" is repeated.
+apiVersion: kafka.strimzi.io/v1
+kind: Kafka
+metadata:
+  name: wqa
+spec:
+  kafka:
+    listeners:
+      - name: plain
+        port: 9092
+        type: internal
+        tls: false
+      # Cloud Run -> internal load balancer -> broker. Reachable only from the wqa subnet
+      # (Cloud Run's Direct VPC egress uses addresses from it); nothing is exposed to the internet.
+      - name: vpc
+        port: 9094
+        type: loadbalancer
+        tls: false
+        configuration:
+          loadBalancerSourceRanges: [10.10.0.0/20]
+    template:
+      externalBootstrapService:
+        metadata:
+          annotations: { networking.gke.io/load-balancer-type: "Internal" }
+      perPodService:
+        metadata:
+          annotations: { networking.gke.io/load-balancer-type: "Internal" }
+  kafkaExporter:
+    template:
+      pod:
+        metadata:
+          annotations: { prometheus.io/scrape: "true", prometheus.io/port: "9404" }
+        affinity:
+          nodeAffinity:
+            requiredDuringSchedulingIgnoredDuringExecution:
+              nodeSelectorTerms:
+                - matchExpressions: [{ key: cloud.google.com/gke-spot, operator: In, values: ["true"] }]
+        terminationGracePeriodSeconds: 25
+  entityOperator:
+    template:
+      pod:
+        affinity:
+          nodeAffinity:
+            requiredDuringSchedulingIgnoredDuringExecution:
+              nodeSelectorTerms:
+                - matchExpressions: [{ key: cloud.google.com/gke-spot, operator: In, values: ["true"] }]
+        terminationGracePeriodSeconds: 25
+---
+apiVersion: kafka.strimzi.io/v1
+kind: KafkaNodePool
+metadata:
+  name: dual-role
+spec:
+  template:
+    pod:
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions: [{ key: cloud.google.com/gke-spot, operator: In, values: ["true"] }]
+      terminationGracePeriodSeconds: 25

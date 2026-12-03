@@ -1,0 +1,24 @@
+# Builds both images on Google Cloud Build (nothing heavy runs on the local machine).
+# Used by scripts/gcp-deploy.ps1:
+#   gcloud builds submit --config cloudbuild.yaml --substitutions _TAG=<git sha> .
+# Each image gets the commit tag (Cloud Run pins it) and "live" (GKE pulls it on restart).
+substitutions:
+  _REPO: europe-west4-docker.pkg.dev/web-qa-stream-nl/wqa
+  _TAG: manual
+steps:
+  - id: app
+    name: gcr.io/cloud-builders/docker
+    args: [build, -t, "${_REPO}/app:${_TAG}", -t, "${_REPO}/app:live", .]
+    waitFor: ["-"]
+  - id: spark
+    name: gcr.io/cloud-builders/docker
+    args: [build, -t, "${_REPO}/spark:${_TAG}", -t, "${_REPO}/spark:live", -f, spark/Dockerfile, .]
+    waitFor: ["-"]
+images:
+  - ${_REPO}/app:${_TAG}
+  - ${_REPO}/app:live
+  - ${_REPO}/spark:${_TAG}
+  - ${_REPO}/spark:live
+options:
+  logging: CLOUD_LOGGING_ONLY
+timeout: 1800s

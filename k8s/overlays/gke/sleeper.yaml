@@ -1,0 +1,75 @@
+# Hibernation (services/sleeper): after 20 quiet minutes the workers scale to zero; a question or a
+# page visit wakes them. Asleep, only Kafka, Qdrant, Redis, the operators and this pod run.
+apiVersion: kafka.strimzi.io/v1
+kind: KafkaTopic
+metadata:
+  name: wake
+  labels: { strimzi.io/cluster: wqa }
+spec:
+  partitions: 1
+  replicas: 1
+  config:
+    retention.ms: 3600000
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: sleeper
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: sleeper
+rules:
+  - apiGroups: [apps]
+    resources: [deployments, deployments/scale]
+    verbs: [get, patch]
+  - apiGroups: [keda.sh]
+    resources: [scaledobjects]
+    verbs: [get, patch]
+  - apiGroups: [sparkoperator.k8s.io]
+    resources: [sparkapplications]
+    verbs: [get, patch]
+  - apiGroups: [""]
+    resources: [pods]
+    verbs: [list]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: sleeper
+subjects:
+  - { kind: ServiceAccount, name: sleeper }
+roleRef:
+  { apiGroup: rbac.authorization.k8s.io, kind: Role, name: sleeper }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sleeper
+  labels: { part-of: wqa-app }
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: sleeper }
+  template:
+    metadata:
+      labels: { app: sleeper, part-of: wqa-app }
+    spec:
+      serviceAccountName: sleeper
+      enableServiceLinks: false
+      containers:
+        - name: sleeper
+          image: wqa-app
+          imagePullPolicy: Always
+          command: ["python", "-m", "services.sleeper.main"]
+          envFrom: [{ configMapRef: { name: wqa-config } }]
+          env:
+            - { name: REDIS_URL, value: "redis://redis:6379/0" }
+            - { name: SLEEP_AFTER_S, value: "1200" }
+            - { name: SLEEP_DEPLOYMENTS, value: "prometheus,grafana,kafka-ui,kube-state-metrics,searxng,api" }
+            - { name: SLEEP_SCALEDOBJECTS, value: "searcher,answerer" }
+            - { name: SLEEP_SPARKAPPS, value: "wqa-fetcher" }
+          resources:
+            requests: { memory: 96Mi, cpu: 50m }
+            limits: { memory: 192Mi }

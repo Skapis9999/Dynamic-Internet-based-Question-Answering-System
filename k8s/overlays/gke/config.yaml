@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: wqa-config
+data:
+  # Chat: Claude Haiku via the Anthropic API (key: Secret wqa-anthropic, copied by gcp-deploy.ps1).
+  LLM_PROVIDER: "anthropic"
+  LLM_MODEL: "claude-haiku-5-5"
+  # Embeddings: Vertex AI in the Netherlands. Pods authenticate with Workload Identity
+  # (the wqa namespace has roles/aiplatform.user, see gcp-setup.ps1): no key file.
+  EMBED_PROVIDER: "vertex"
+  EMBED_MODEL: "text-multilingual-embedding-002"
+  EMBED_DIM: "768"
+  QDRANT_COLLECTION: "pages-vertex768"   # vectors of another model/size must not mix with qwen3's
+  VERTEX_PROJECT: "web-qa-stream-nl"
+  VERTEX_EMBED_LOCATION: "europe-west4"
+  OLLAMA_URL: ""
