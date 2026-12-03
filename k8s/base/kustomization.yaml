@@ -9,3 +9,10 @@ resources:
   - app.yaml
   - spark.yaml
   - autoscaling.yaml
+  - monitoring.yaml
+configMapGenerator:
+  - name: grafana-dashboards
+    files:
+      - grafana/wqa-pipeline.json
+    options:
+      disableNameSuffixHash: true

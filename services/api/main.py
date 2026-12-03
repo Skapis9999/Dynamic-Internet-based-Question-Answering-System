@@ -9,9 +9,11 @@ from pathlib import Path
 
 from confluent_kafka import Consumer
 from fastapi import FastAPI
-from fastapi.responses import FileResponse, StreamingResponse
+from fastapi.responses import FileResponse, Response, StreamingResponse
+from prometheus_client import CONTENT_TYPE_LATEST, generate_latest
 from pydantic import BaseModel
 
+from services.api import metrics
 from services.common import bus, config
 
 log = bus.setup_logging("api")
@@ -27,6 +29,10 @@ loop: asyncio.AbstractEventLoop | None = None
 
 def _dispatch(event: dict) -> None:
     qid = event["qid"]
+    try:
+        metrics.observe(event)
+    except Exception:  # metrics must never break answering
+        log.exception("metrics failed for %s", event.get("type"))
     history[qid].append(event)
     for q in subscribers.get(qid, ()):
         q.put_nowait(event)
@@ -94,6 +100,11 @@ async def stream(qid: str) -> StreamingResponse:
             subscribers[qid].discard(queue)
 
     return StreamingResponse(gen(), media_type="text/event-stream")
+
+
+@app.get("/metrics")
+def prometheus_metrics() -> Response:
+    return Response(generate_latest(), media_type=CONTENT_TYPE_LATEST)
 
 
 @app.get("/healthz")

@@ -53,6 +53,11 @@ spec:
   sparkConf:
     spark.sql.shuffle.partitions: "4"
     spark.ui.showConsoleProgress: "false"
+    # Prometheus endpoint on the driver's UI port, with streaming metrics under a stable name.
+    spark.metrics.namespace: wqa
+    spark.sql.streaming.metricsEnabled: "true"
+    spark.metrics.conf.*.sink.prometheusServlet.class: org.apache.spark.metrics.sink.PrometheusServlet
+    spark.metrics.conf.*.sink.prometheusServlet.path: /metrics/prometheus
   volumes:
     - name: checkpoints
       persistentVolumeClaim: { claimName: spark-checkpoints }
@@ -63,6 +68,7 @@ spec:
     memoryOverhead: 384m
     serviceAccount: spark
     labels: { part-of: wqa-spark }
+    annotations: { prometheus.io/scrape: "true", prometheus.io/port: "4040", prometheus.io/path: /metrics/prometheus }
     envFrom: [{ configMapRef: { name: wqa-config } }]
     podSecurityContext: { fsGroup: 185 }   # 185 = spark user in the image
     volumeMounts:

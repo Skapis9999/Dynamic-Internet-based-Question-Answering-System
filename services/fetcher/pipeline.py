@@ -130,13 +130,19 @@ def process_url(url: str, title_hint: str = "") -> dict:
     """Full stage for one URL. Never raises: returns n_chunks, error, cached, seconds."""
     t0 = time.time()
     n, err, cached = 0, None, False
+    fetch_s = embed_s = None
     try:
         n = cached_chunks(url)
         if n:
             cached = True
         else:
+            t1 = time.time()
             text, title = fetch_and_extract(url)
+            t2 = time.time()
+            fetch_s = round(t2 - t1, 3)
             n = embed_and_store(url, title or title_hint, chunk(text))
+            embed_s = round(time.time() - t2, 3)
     except Exception as e:
         err = f"{type(e).__name__}: {e}"[:300]
-    return {"n_chunks": n, "error": err, "cached": cached, "seconds": round(time.time() - t0, 2)}
+    return {"n_chunks": n, "error": err, "cached": cached, "seconds": round(time.time() - t0, 2),
+            "fetch_seconds": fetch_s, "embed_seconds": embed_s}

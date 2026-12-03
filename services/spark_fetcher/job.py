@@ -106,6 +106,7 @@ def main() -> None:
         .option("maxOffsetsPerTrigger", 64)
         .load()
         .writeStream
+        .queryName("fetcher")  # the name its metrics appear under
         .foreachBatch(handle_batch)
         .option("checkpointLocation", os.getenv("CHECKPOINT_DIR", "/checkpoints/fetcher"))
         .trigger(processingTime="500 milliseconds")

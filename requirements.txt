@@ -5,3 +5,4 @@ httpx==0.28.1
 qdrant-client==1.12.1
 trafilatura==2.0.0
 pydantic==2.10.3
+prometheus-client==0.21.1

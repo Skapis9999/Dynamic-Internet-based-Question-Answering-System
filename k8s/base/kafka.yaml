@@ -46,6 +46,17 @@ spec:
       # Topics are declared below as KafkaTopic resources, not created on first use.
       auto.create.topics.enable: false
       log.retention.hours: 24
+  # Consumer lag and topic offsets for Prometheus.
+  kafkaExporter:
+    groupRegex: "searcher|answerer|fetcher"
+    topicRegex: "questions|urls|chunks-ready|events"
+    resources:
+      requests: { memory: 32Mi, cpu: 20m }
+      limits: { memory: 96Mi }
+    template:
+      pod:
+        metadata:
+          annotations: { prometheus.io/scrape: "true", prometheus.io/port: "9404" }
   entityOperator:
     topicOperator:
       resources:
