@@ -26,6 +26,9 @@ if (-not $NoBuild) {
     kubectl -n wqa delete pod -l "spark-role=driver,sparkoperator.k8s.io/app-name=wqa-fetcher" --ignore-not-found
 }
 
+# Executors of drivers that died with the machine stay behind as Failed pods: remove them.
+kubectl -n wqa delete pod -l spark-role=executor --field-selector=status.phase=Failed --ignore-not-found
+
 kubectl -n wqa wait kafka/wqa --for=condition=Ready --timeout=300s
 kubectl -n wqa get pods
 Write-Host "`nUI: http://localhost:8000  (or: kubectl -n wqa port-forward svc/api 8000:8000)"
