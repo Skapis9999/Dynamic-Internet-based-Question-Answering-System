@@ -18,6 +18,7 @@ LLM = Histogram("wqa_llm_seconds", "Retrieval + LLM time of one answer", ["kind"
 QUESTIONS = Counter("wqa_questions_total", "Questions accepted")
 PAGES = Counter("wqa_pages_total", "Pages processed", ["result"])  # ok, cached, failed
 ANSWERS = Counter("wqa_answers_total", "Final answers", ["result"])  # ok, empty
+DENIED = Counter("wqa_access_denied_total", "Questions refused", ["reason"])  # region, quota, bad_token
 IN_FLIGHT = Gauge("wqa_questions_in_flight", "Questions without a final answer yet")
 
 _MAX_TRACKED = 1000

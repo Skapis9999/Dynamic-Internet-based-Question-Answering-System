@@ -8,12 +8,12 @@ from collections import defaultdict, deque
 from pathlib import Path
 
 from confluent_kafka import Consumer
-from fastapi import FastAPI
-from fastapi.responses import FileResponse, Response, StreamingResponse
+from fastapi import FastAPI, Header, Request
+from fastapi.responses import FileResponse, JSONResponse, Response, StreamingResponse
 from prometheus_client import CONTENT_TYPE_LATEST, generate_latest
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
-from services.api import metrics
+from services.api import access, metrics
 from services.common import bus, config
 
 log = bus.setup_logging("api")
@@ -56,17 +56,40 @@ async def startup() -> None:
 
 
 class Ask(BaseModel):
-    question: str
+    question: str = Field(min_length=1, max_length=500)
+
+
+def _caller(request: Request, authorization: str | None) -> access.Caller:
+    return access.identify(request.client.host if request.client else None,
+                           request.headers.get("x-forwarded-for"), authorization)
+
+
+def _denied(e: access.Denied) -> JSONResponse:
+    metrics.DENIED.labels(e.reason).inc()
+    return JSONResponse({"error": e.reason, "message": e.message}, status_code=e.status)
+
+
+@app.get("/api/quota")
+def quota(request: Request, authorization: str | None = Header(None)):
+    """What the UI needs: may this client ask, how many questions are left, sign-in config."""
+    try:
+        return _caller(request, authorization).public()
+    except access.Denied as e:
+        return _denied(e)
 
 
 @app.post("/api/ask")
-def ask(body: Ask) -> dict:
+def ask(body: Ask, request: Request, authorization: str | None = Header(None)):
+    try:
+        caller = access.admit(_caller(request, authorization))
+    except access.Denied as e:
+        return _denied(e)
     qid = uuid.uuid4().hex[:12]
     bus.send(producer, config.T_QUESTIONS, qid,
              {"qid": qid, "question": body.question.strip(), "asked_at": time.time()})
     bus.emit_event(producer, qid, "accepted", question=body.question.strip())
     producer.flush(5)  # bounded: with Kafka down the request must not hang (messages stay queued)
-    return {"qid": qid}
+    return {"qid": qid, "remaining": caller.remaining}
 
 
 @app.get("/api/stream/{qid}")
@@ -115,3 +138,8 @@ def healthz() -> dict:
 @app.get("/")
 def index() -> FileResponse:
     return FileResponse(Path(__file__).parent / "static" / "index.html")
+
+
+@app.get("/privacy")
+def privacy() -> FileResponse:
+    return FileResponse(Path(__file__).parent / "static" / "privacy.html")

@@ -26,20 +26,82 @@
   .log { font:12.5px/1.6 ui-monospace, monospace; color:var(--muted); max-height:260px; overflow:auto; }
   .ok { color:#16a34a; } .err { color:#dc2626; }
   .meta { color:var(--muted); font-size:.8rem; margin-top:8px; }
+  .quota { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+           margin:-8px 0 16px; color:var(--muted); font-size:.9rem; min-height:44px; }
+  .quota a { color:var(--accent); cursor:pointer; }
+  .notice { border-color:#f59e0b; }
+  footer { margin-top:40px; color:var(--muted); font-size:.8rem; }
+  footer a { color:var(--muted); }
 </style>
 </head>
 <body>
 <main>
   <h1>Dynamic Internet-based Question Answering</h1>
-  <p class="sub">Kafka → SearXNG → fetch/embed → Qdrant → qwen3 · answers from live web pages</p>
+  <p class="sub">Kafka → web search → Spark fetch/embed → Qdrant → LLM · answers from live web pages</p>
+  <div class="quota" id="quota" hidden><span id="quota-text"></span><span id="signin"></span></div>
   <form id="f">
     <input id="q" placeholder="When did the first extension of the Athens Tram take place?" autocomplete="off" autofocus>
     <button id="b">Ask</button>
   </form>
   <div id="out"></div>
+  <footer>
+    <a href="/privacy">Privacy</a> ·
+    <a href="https://db-ip.com" target="_blank" rel="noopener">IP Geolocation by DB-IP</a> ·
+    a student project; answers can be wrong, check the sources.
+  </footer>
 </main>
 <script>
 const $ = s => document.querySelector(s);
+
+// ---- sign-in + daily quota (only shown when the server has access control on) ----
+const TOKEN_KEY = "wqa_id_token";
+function token() {
+  const t = localStorage.getItem(TOKEN_KEY);
+  if (!t) return null;
+  try {  // drop an expired Google ID token (they last 1 hour)
+    const exp = JSON.parse(atob(t.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).exp;
+    if (exp * 1000 > Date.now() + 30000) return t;
+  } catch (e) {}
+  localStorage.removeItem(TOKEN_KEY);
+  return null;
+}
+const authHeaders = () => token() ? { Authorization: "Bearer " + token() } : {};
+let gisLoaded = false;
+
+async function refreshQuota() {
+  const r = await fetch("/api/quota", { headers: authHeaders() });
+  const q = await r.json();
+  if (r.status === 401) { localStorage.removeItem(TOKEN_KEY); return refreshQuota(); }
+  if (!q.access_control) return;
+  $("#quota").hidden = false;
+  if (!q.region_ok) {
+    $("#quota-text").textContent = `Sorry, this service is only available in ${q.regions}.`;
+    $("#b").disabled = true;
+    return;
+  }
+  const n = q.remaining, plural = n === 1 ? "question" : "questions";
+  $("#quota-text").innerHTML = q.signed_in
+    ? `Signed in · ${n} ${plural} left today · <a id="signout">sign out</a>`
+    : `${n} free ${plural} left today` + (q.google_client_id ? ` · sign in with Google for ${q.limit_signed_in} a day` : "");
+  $("#b").disabled = n === 0;
+  if (q.signed_in) { $("#signin").innerHTML = ""; $("#signout").onclick = () => { localStorage.removeItem(TOKEN_KEY); refreshQuota(); }; }
+  else if (q.google_client_id) showSignIn(q.google_client_id);
+}
+
+function showSignIn(clientId) {
+  const render = () => {
+    google.accounts.id.initialize({ client_id: clientId, callback: r => {
+      localStorage.setItem(TOKEN_KEY, r.credential); refreshQuota(); } });
+    google.accounts.id.renderButton($("#signin"), { theme: "outline", size: "medium", text: "signin_with" });
+  };
+  if (gisLoaded) return render();
+  const s = document.createElement("script");
+  s.src = "https://accounts.google.com/gsi/client"; s.async = true;
+  s.onload = () => { gisLoaded = true; render(); };
+  document.head.appendChild(s);
+}
+refreshQuota();
+
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 function answerCard(kind, ev) {
@@ -67,8 +129,18 @@ $("#f").onsubmit = async e => {
   const t0 = performance.now();
   const ts = () => ((performance.now() - t0) / 1000).toFixed(1).padStart(5) + "s ";
 
-  const { qid } = await (await fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ question }) })).json();
+  const resp = await fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json", ...authHeaders() },
+    body: JSON.stringify({ question }) });
+  const data = await resp.json();
+  if (!resp.ok) {
+    if (resp.status === 401) localStorage.removeItem(TOKEN_KEY);
+    const msg = data.message || (resp.status === 422 ? "Please ask a question of at most 500 characters." : "Something went wrong.");
+    $("#out").innerHTML = `<div class="card notice"><div class="answer">${esc(msg)}</div></div>`;
+    $("#b").disabled = false;
+    return refreshQuota();
+  }
+  const { qid } = data;
+  refreshQuota();
   const es = new EventSource(`/api/stream/${qid}`);
   let streaming = null, streamed = "", finalDone = false;
   es.onmessage = m => {
@@ -87,10 +159,10 @@ $("#f").onsubmit = async e => {
         $("#ans").innerHTML = `<div class="label">${ev.kind === "fast" ? "Fast answer (first pages)" : "Final answer"} · writing…</div><div class="answer">${esc(streamed)}</div>`;
         break;
       case "fast": if (!finalDone) $("#ans").innerHTML = answerCard("fast", ev); log(ts() + "fast answer"); break;
-      case "final": finalDone = true; $("#ans").innerHTML = answerCard("final", ev); log(ts() + "final answer"); es.close(); $("#b").disabled = false; break;
+      case "final": finalDone = true; $("#ans").innerHTML = answerCard("final", ev); log(ts() + "final answer"); es.close(); $("#b").disabled = false; refreshQuota(); break;
     }
   };
-  es.onerror = () => { es.close(); $("#b").disabled = false; };
+  es.onerror = () => { es.close(); $("#b").disabled = false; refreshQuota(); };
 };
 </script>
 </body>

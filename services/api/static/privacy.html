@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy · Web QA Stream</title>
+<style>
+  :root { --bg:#fafaf9; --fg:#1c1917; --muted:#78716c; --accent:#2563eb; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0c0a09; --fg:#f5f5f4; --muted:#a8a29e; --accent:#60a5fa; } }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 system-ui, sans-serif; }
+  main { max-width:720px; margin:0 auto; padding:32px 16px; }
+  h1 { font-size:1.4rem; } h2 { font-size:1.05rem; margin-top:28px; }
+  a { color:var(--accent); } .muted { color:var(--muted); font-size:.9rem; }
+</style>
+</head>
+<body>
+<main>
+<h1>Privacy</h1>
+<p class="muted">Web QA Stream is a student project that answers questions from live web pages.
+It is not a commercial service. Last updated: 3 December 2026.</p>
+
+<h2>What happens to your question</h2>
+<p>To answer, your question is sent to a web search service (<a href="https://tavily.com" target="_blank">Tavily</a>,
+or a self-hosted SearXNG search) and to Google's Gemini model on Google Cloud (Vertex AI; Google may process it outside the EU).
+Inside the system the question passes through a message queue that keeps it for 24 hours.
+Web pages fetched for an answer are public content and are cached for 24 hours.
+Please don't put personal information in your questions.</p>
+
+<h2>Your IP address</h2>
+<p>Your IP address is used to check that you are in a supported country and to count your free questions.
+The counter (your address, or for IPv6 its network prefix, plus a number) is deleted after two days.
+Google Cloud also keeps standard request logs, which include IP addresses and may include your question,
+for up to 30 days.</p>
+
+<h2>Signing in with Google</h2>
+<p>Signing in is optional and gives you more questions per day. Google sends us a signed token with your
+Google account ID, name and email address. We only use the account ID, to count your questions;
+that counter is deleted after two days. The token stays in your browser (local storage) until it expires
+after an hour or you sign out. Google's own sign-in script may set Google cookies; see
+<a href="https://policies.google.com/privacy" target="_blank">Google's privacy policy</a>.</p>
+
+<h2>What we don't do</h2>
+<p>No ads, no analytics, no tracking cookies of our own, and nothing is sold or shared beyond the services named above.</p>
+
+<h2>How long the site runs</h2>
+<p>The site runs on a Google Cloud free trial and will be switched off when that ends.
+All stored data is deleted with it.</p>
+
+<h2>Contact</h2>
+<p>The developer: <a href="https://github.com/Skapis9999" target="_blank">github.com/Skapis9999</a>.</p>
+<p class="muted">IP geolocation by <a href="https://db-ip.com" target="_blank">DB-IP</a> (CC BY 4.0).</p>
+<p><a href="/">← Back to the app</a></p>
+</main>
+</body>
+</html>
