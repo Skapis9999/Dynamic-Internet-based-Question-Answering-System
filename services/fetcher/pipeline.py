@@ -15,7 +15,7 @@ import httpx
 import trafilatura
 from qdrant_client import QdrantClient, models
 
-from services.common import config, ollama
+from services.common import config, llm
 
 # Honest bot identification: Wikimedia (and others) 403 spoofed browser UAs.
 UA = ("WebQAStream/0.1 (research/education project; "
@@ -137,7 +137,7 @@ def chunk(text: str) -> list[str]:
 def embed_and_store(url: str, title: str, chunks: list[str]) -> int:
     if not chunks:
         return 0
-    vectors = ollama.embed(chunks)
+    vectors = llm.embed(chunks, task="document")
     # Drop an older version of this page first (it may have had more chunks).
     _qdrant.delete(config.QDRANT_COLLECTION, points_selector=models.FilterSelector(filter=models.Filter(
         must=[models.FieldCondition(key="url", match=models.MatchValue(value=url))])))

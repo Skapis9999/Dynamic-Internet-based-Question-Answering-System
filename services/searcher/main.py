@@ -8,7 +8,7 @@ from urllib.parse import urldefrag, urlparse
 
 import httpx
 
-from services.common import bus, config, ollama
+from services.common import bus, config, llm
 
 log = bus.setup_logging("searcher")
 http = httpx.Client(timeout=20)
@@ -25,7 +25,7 @@ QUERY_SCHEMA = {
 
 def plan_queries(question: str) -> list[str]:
     try:
-        out = ollama.chat([
+        out = llm.chat([
             {"role": "system", "content": (
                 f"You write web search queries. Given a question, return up to {config.NUM_QUERIES} short, "
                 "diverse keyword queries that would find pages containing the answer. JSON only.")},

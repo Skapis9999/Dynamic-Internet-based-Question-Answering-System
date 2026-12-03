@@ -11,6 +11,15 @@ SEARCH_PROVIDER = os.getenv("SEARCH_PROVIDER", "tavily")
 TAVILY_API_KEY = os.getenv("TAVILY_API_KEY", "")  # from the wqa-secrets Secret, never the ConfigMap
 TAVILY_MAX_RESULTS = int(os.getenv("TAVILY_MAX_RESULTS", "8"))
 
+# "ollama" (local GPU, default) or "vertex" (Gemini + Vertex embeddings, for the cloud).
+# Each provider has its own embedding model, so give each its own QDRANT_COLLECTION and EMBED_DIM.
+LLM_PROVIDER = os.getenv("LLM_PROVIDER", "ollama")
+VERTEX_PROJECT = os.getenv("VERTEX_PROJECT", "web-qa-stream-nl")
+# Gemini 3.5 is served only on global / us / eu; on a free-trial account "eu" refuses some calls
+# ("requires an eligible paid billing account"), "global" worked every time (2026-12-03).
+VERTEX_LLM_LOCATION = os.getenv("VERTEX_LLM_LOCATION", "global")
+VERTEX_EMBED_LOCATION = os.getenv("VERTEX_EMBED_LOCATION", "europe-west4")
+
 LLM_MODEL = os.getenv("LLM_MODEL", "qwen3:8b")
 # With 8 GB of VRAM, 8192 left the LLM + embedder so close to full that concurrent requests froze
 # the GPU for minutes (reproduced with a stress test). Prompts are ~2-3k tokens, so 4096 is enough.

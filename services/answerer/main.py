@@ -11,7 +11,7 @@ from datetime import date
 
 from qdrant_client import QdrantClient, models
 
-from services.common import bus, config, ollama
+from services.common import bus, config, llm
 
 log = bus.setup_logging("answerer")
 qdrant = QdrantClient(url=config.QDRANT_URL)
@@ -45,7 +45,7 @@ finished: set[str] = set()  # late pages arriving after the final answer are ign
 
 def retrieve(q: Q) -> list[dict]:
     """Top chunks among this question's pages, at most MAX_CHUNKS_PER_SOURCE per page."""
-    qvec = ollama.embed([q.question])[0]
+    qvec = llm.embed([q.question], task="query")[0]
     hits = qdrant.query_points(
         config.QDRANT_COLLECTION, query=qvec, limit=config.TOP_K * 3, with_payload=True,
         query_filter=models.Filter(must=[models.FieldCondition(key="url", match=models.MatchAny(any=q.urls))]),
@@ -89,7 +89,7 @@ def answer(qid: str, q: Q, kind: str) -> None:
 
     text, pending, last = "", "", time.time()
     first_token = None
-    for delta in ollama.chat_stream(messages):
+    for delta in llm.chat_stream(messages):
         first_token = first_token or time.time()
         text += delta
         pending += delta
