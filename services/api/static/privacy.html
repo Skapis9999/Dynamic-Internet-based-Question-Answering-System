@@ -21,7 +21,9 @@ It is not a commercial service. Last updated: 3 December 2026.</p>
 
 <h2>What happens to your question</h2>
 <p>To answer, your question is sent to a web search service (<a href="https://tavily.com" target="_blank">Tavily</a>,
-or a self-hosted SearXNG search) and to Google's Gemini model on Google Cloud (Vertex AI; Google may process it outside the EU).
+or a self-hosted SearXNG search) and to Anthropic's Claude model, which writes the search queries and the answer (Anthropic may process it
+outside the EU; under its API terms it does not use it to train models). The text of fetched web pages is turned into
+search vectors by Google Cloud (Vertex AI, in the Netherlands).
 Inside the system the question passes through a message queue that keeps it for 24 hours.
 Web pages fetched for an answer are public content and are cached for 24 hours.
 Please don't put personal information in your questions.</p>
